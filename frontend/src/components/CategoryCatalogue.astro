@@ -1,0 +1,13 @@
+---
+import { copy, route, type Locale } from '../lib/content';
+import { name, type Category, type Product } from '../lib/catalogue';
+import ProductCard from './ProductCard.astro';
+interface Props { locale:Locale; category:Category; products:Product[] }
+const {locale,category,products}=Astro.props;
+const t=copy[locale];
+const categoryName=name(category,locale);
+---
+<section class="catalogue" aria-label={categoryName}>
+      <div class="section-heading"><div><span class="eyebrow">{t.categoryContent.collectionLabel}</span><h2>{t.categoryContent.productsHeading.replace('{category}', categoryName)}</h2></div><p>{t.labels.productCount.replace('{count}', String(products.length))}</p></div>
+      {products.length ? <div class="product-grid">{products.map(product => <ProductCard locale={locale} product={product}/>)}</div> : <div class="empty-state"><h3>{t.categoryContent.emptyHeading}</h3><p>{t.categoryContent.emptyText.replace('{category}', categoryName)}</p><a class="button" href={route(locale, 'contact')}>{t.labels.requestQuote}</a></div>}
+    </section>

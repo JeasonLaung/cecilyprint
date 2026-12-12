@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import ImageLightbox from './ImageLightbox.astro';
+import ProductCard from './ProductCard.astro';
+import { deferExternalFrames } from '../lib/privacy';
+import { imageURL, name, primaryImage, price, translated, type Product, type Attribute, type SiteConfig } from '../lib/catalogue';
+import { copy, type Locale } from '../lib/content';
+interface Props { locale:Locale; product:Product; attributes:Attribute[]; config:SiteConfig; related:Product[]; breadcrumbs:{label:string;url:string}[] }
+const {locale,product,attributes,config:siteConfig,related,breadcrumbs}=Astro.props;
+const t=copy[locale];
+const detail=translated(product.translations,locale,'description');
+const image=primaryImage(product)||product.images?.[0];
+const gallery=image?[image,...(product.images||[]).filter(item=>item.id!==image.id)]:[];
+const moq=product.moq??siteConfig.default_moq;
+const specifications=product.attribute_values?.map(assignment=>{const attribute=attributes.find(a=>a.id===assignment.attribute_id);const value=attribute?.values.find(v=>v.id===assignment.value_id);return attribute&&value?{name:translated(attribute.translations,locale),value:translated(value.translations,locale,'label')}:null}).filter(Boolean)||[];
+---
+ <div class="wrap product-page">
+  <nav class="breadcrumbs product-breadcrumbs" aria-label={locale==='es'?'Ruta de navegación':'Breadcrumb'}><ol>{breadcrumbs.map((crumb,index)=><li>{index<breadcrumbs.length-1?<a href={crumb.url}>{crumb.label}</a>:<span aria-current="page">{name(product,locale)}</span>}</li>)}</ol></nav>
+  <div class="product-presentation">
+   <div class="product-visual" data-product-gallery data-preview-gallery>
+    {image?<a class="product-zoom" href={imageURL(image.url)} data-image-lightbox-open="product-lightbox" data-image-lightbox-index="0" aria-haspopup="dialog" aria-label={locale==='es'?'Abrir imagen completa':'Open full image'} data-product-full><img class="product-main-image" data-product-main src={imageURL(image.url)} alt={translated(image.translations,locale,'alt')||name(product,locale)} fetchpriority="high"/><span class="product-zoom-icon"><Icon name="search"/></span></a>:<div class="image-placeholder">Starpleats</div>}
+    {gallery.length>0&&<div class="product-thumbnails" aria-label={locale==='es'?'Imágenes del producto':'Product images'}>{gallery.map((item,index)=><button type="button" aria-label={`${locale==='es'?'Ver imagen':'View image'} ${index+1}`} aria-pressed={index===0?'true':'false'} data-image-src={imageURL(item.url)} data-image-alt={translated(item.translations,locale,'alt')||name(product,locale)}><img src={imageURL(item.url)} alt="" loading="lazy"/></button>)}</div>}
+   </div>
+   <div class="product-purchase">
+    <h1>{name(product,locale)}</h1>
+    <h2 class="product-features-heading">{locale==='es'?'Características principales':'Key Features'}</h2>
+    <dl class="product-specifications">{specifications.map(spec=><div><dt>{spec?.name}</dt><dd>{spec?.value}</dd></div>)}<div><dt>SKU</dt><dd>{product.sku}</dd></div><div><dt>{t.labels.moq}</dt><dd>{moq} {product.unit}</dd></div>{product.unit_price!=null&&<div><dt>{t.labels.unitPrice}</dt><dd>{price(product.unit_price,locale,siteConfig.currency)}</dd></div>}</dl>
+    <a class="button product-inquiry" href={`/${locale}/contact/?product=${encodeURIComponent(product.sku)}`}>{t.labels.requestQuote}<Icon name="arrow-right"/></a>
+    <p class="product-enquiry-note">{locale==='es'?'Indica la cantidad y el destino para confirmar precio, disponibilidad y envío.':'Share your quantity and destination to confirm pricing, availability and shipping.'}</p>
+   </div>
+  </div>
+  {detail&&<section class="product-copy"><h2>{t.labels.productDetails}</h2><div class="product-description" set:html={deferExternalFrames(detail)}/></section>}
+ </div>
+ <ImageLightbox id="product-lightbox" images={gallery.map(item=>({src:imageURL(item.url),alt:translated(item.translations,locale,'alt')||name(product,locale)}))} label={locale==='es'?'Imágenes del producto':'Product images'} closeLabel={locale==='es'?'Cerrar':'Close'} previousLabel={locale==='es'?'Imagen anterior':'Previous image'} nextLabel={locale==='es'?'Imagen siguiente':'Next image'}/>
+ {related.length>0&&<section class="product-related"><div class="wrap"><h2>{locale==='es'?'Productos relacionados':'Related Products'}</h2><div class="home-catalogue-grid">{related.map(item=><ProductCard product={item} locale={locale} heading="h3"/>)}</div></div></section>}
+
+<script>
+ document.querySelectorAll<HTMLElement>('[data-product-gallery]').forEach(gallery=>{
+  const main=gallery.querySelector<HTMLImageElement>('[data-product-main]');
+  const full=gallery.querySelector<HTMLAnchorElement>('[data-product-full]');
+  gallery.querySelectorAll<HTMLButtonElement>('[data-image-src]').forEach((button,index)=>button.addEventListener('click',()=>{
+   if(!main||!full||!button.dataset.imageSrc)return;
+   main.src=button.dataset.imageSrc;main.alt=button.dataset.imageAlt||'';full.href=button.dataset.imageSrc;full.dataset.imageLightboxIndex=String(index);
+   gallery.querySelectorAll('[data-image-src]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  }));
+ });
+</script>

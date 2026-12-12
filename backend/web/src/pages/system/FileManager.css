@@ -1,0 +1,196 @@
+.file-manager-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.file-settings-card { margin-bottom: 12px; }
+
+.file-settings-card .ant-form-item { margin-bottom: 0; }
+
+.file-manager-browser {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  min-height: 560px;
+  margin: 0 -24px -24px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.file-manager-tree-panel {
+  padding: 16px 10px;
+  overflow: auto;
+  border-right: 1px solid #f0f0f0;
+  background: #fafcff;
+}
+
+.file-manager-tree-panel > .ant-typography {
+  display: block;
+  padding: 0 8px 10px;
+}
+
+.file-manager-tree-panel .ant-tree {
+  background: transparent;
+  font-size: 13px;
+}
+
+.file-manager-tree-panel .ant-tree-treenode {
+  min-height: 24px;
+  padding: 0;
+}
+
+.file-manager-tree-panel .ant-tree-node-content-wrapper {
+  min-height: 24px;
+  padding: 0 4px;
+  line-height: 24px;
+}
+
+.file-manager-tree-panel .ant-tree-switcher {
+  width: 18px;
+  height: 24px;
+  line-height: 24px;
+}
+
+.file-manager-tree-panel .ant-tree-indent-unit { width: 14px; }
+
+.file-manager-directory {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.file-manager-directory-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.file-manager-grid-wrap {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  padding: 16px;
+  overflow: auto;
+}
+
+.file-manager-grid-wrap.is-selecting {
+  cursor: crosshair;
+  user-select: none;
+}
+
+.file-manager-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 12px;
+}
+
+.file-manager-card {
+  position: relative;
+  min-width: 0;
+  padding: 9px;
+  overflow: hidden;
+  cursor: default;
+  border: 1px solid #edf0f5;
+  border-radius: 8px;
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s;
+  user-select: none;
+}
+
+.file-manager-card:hover,
+.file-manager-card:focus-visible,
+.file-manager-card.is-selected {
+  outline: none;
+  border-color: #91caff;
+  box-shadow: 0 3px 12px rgba(22, 119, 255, .12);
+}
+
+.file-manager-card-check {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, .12);
+}
+
+.file-manager-card-preview {
+  display: flex;
+  width: 100%;
+  height: 112px;
+  margin-bottom: 8px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #1677ff;
+  border-radius: 5px;
+  background: #f5f5f5;
+  font-size: 36px;
+}
+
+.file-manager-card-preview.is-directory {
+  color: #faad14;
+  background: #fffbe6;
+}
+
+.file-manager-card-preview img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.file-manager-card-name { display: block; }
+
+.file-manager-marquee {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  border: 1px solid #1677ff;
+  border-radius: 3px;
+  background: rgba(22, 119, 255, .13);
+}
+
+.file-manager-pagination {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 18px;
+}
+
+.file-manager-detail-url {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .file-manager-page-header { align-items: stretch; flex-direction: column; }
+
+  .file-manager-page-header > .ant-btn { align-self: flex-end; }
+
+  .file-manager-browser {
+    grid-template-columns: 1fr;
+    min-width: 620px;
+  }
+
+  .file-manager-tree-panel {
+    max-height: 148px;
+    border-right: 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .file-manager-directory-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

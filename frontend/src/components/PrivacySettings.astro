@@ -1,0 +1,111 @@
+---
+import Icon from './Icon.astro';
+import { copy, type Locale } from '../lib/content';
+import { legalPath } from '../lib/legal';
+const { locale } = Astro.props as { locale: Locale };
+const t = copy[locale].privacySettings;
+---
+<section class="privacy-banner" data-privacy-banner hidden aria-labelledby="privacy-banner-title" role="region">
+ <div class="privacy-banner-copy"><h2 id="privacy-banner-title">{t.bannerTitle}</h2><p>{t.bannerIntro} <a href={legalPath(locale,'privacy-policy')}>{copy[locale].footerContent.privacyPolicy}</a></p><p class="privacy-error" data-banner-error hidden role="alert">{t.storageError}</p></div>
+ <div class="privacy-banner-actions"><button type="button" class="button privacy-reject" data-banner-settings>{t.settings}</button><button type="button" class="button privacy-reject" data-banner-necessary>{t.necessaryOnly}</button><button type="button" class="button" data-banner-accept>{t.accept}</button></div>
+</section>
+<dialog class="privacy-dialog" aria-labelledby="privacy-title" aria-describedby="privacy-description" data-privacy-dialog data-blocked-label={t.blocked} data-settings-label={t.open}>
+ <form method="dialog" data-privacy-form>
+  <div class="privacy-heading"><h2 id="privacy-title">{t.title}</h2><button class="privacy-close" type="button" data-privacy-close aria-label={t.close}><Icon name="close"/></button></div>
+  <p id="privacy-description">{t.intro}</p>
+  <div class="privacy-option"><div><h3>{t.necessary}</h3><p>{t.necessaryDescription}</p></div><span class="privacy-required">{t.alwaysOn}</span></div>
+  <label class="privacy-option"><div><h3>{t.externalMedia}</h3><p>{t.externalMediaDescription}</p></div><input type="checkbox" name="externalMedia" aria-label={t.externalMedia}/></label>
+  <p class="privacy-note">{t.note} <a href={legalPath(locale,'privacy-policy')}>{copy[locale].footerContent.privacyPolicy}</a></p>
+  <p class="privacy-error" role="alert" hidden>{t.storageError}</p>
+  <div class="privacy-actions"><button class="button privacy-reject" type="button" data-privacy-reject>{t.necessaryOnly}</button><button class="button" type="submit">{t.save}</button></div>
+ </form>
+</dialog>
+<script>
+ import { hasPrivacyPreference, allowsExternalMedia, privacyStorageKey, privacyChangeEvent, privacyOpenEvent } from '../lib/privacy';
+ const banner=document.querySelector<HTMLElement>('[data-privacy-banner]')!;
+ const bannerError=banner.querySelector<HTMLElement>('[data-banner-error]')!;
+ const syncBanner=()=>{banner.hidden=hasPrivacyPreference();};
+ syncBanner();
+ const dialog = document.querySelector<HTMLDialogElement>('[data-privacy-dialog]')!;
+ const form = dialog.querySelector<HTMLFormElement>('[data-privacy-form]')!;
+ const media = form.elements.namedItem('externalMedia') as HTMLInputElement;
+ const error = dialog.querySelector<HTMLElement>('.privacy-error')!;
+ function open() {
+  media.checked = allowsExternalMedia();
+  error.hidden = true;
+  if (!dialog.open) dialog.showModal();
+ }
+ document.querySelector('[data-privacy-open]')?.addEventListener('click',open);
+ window.addEventListener(privacyOpenEvent,open);
+ dialog.querySelector('[data-privacy-close]')?.addEventListener('click',()=>dialog.close());
+ function save(externalMedia: boolean) {
+  try { localStorage.setItem(privacyStorageKey,JSON.stringify({version:1,externalMedia})); }
+  catch { error.hidden = false; bannerError.hidden=false; return; }
+  bannerError.hidden=true;
+  syncBanner();
+  window.dispatchEvent(new Event(privacyChangeEvent));
+  dialog.close();
+ }
+ form.addEventListener('submit',event=>{event.preventDefault();save(media.checked);});
+ dialog.querySelector('[data-privacy-reject]')?.addEventListener('click',()=>save(false));
+ banner.querySelector('[data-banner-settings]')?.addEventListener('click',open);
+ banner.querySelector('[data-banner-accept]')?.addEventListener('click',()=>save(true));
+ banner.querySelector('[data-banner-necessary]')?.addEventListener('click',()=>save(false));
+ window.addEventListener(privacyChangeEvent,syncBanner);
+ function applyMediaPreference() {
+  const allowed = allowsExternalMedia();
+  document.querySelectorAll<HTMLIFrameElement>('iframe[data-privacy-src],iframe[data-gallery-src]').forEach(frame=>{
+   let placeholder = frame.previousElementSibling as HTMLElement | null;
+   if (!placeholder?.hasAttribute('data-privacy-placeholder')) {
+    placeholder = document.createElement('div');
+    placeholder.setAttribute('data-privacy-placeholder','');
+    placeholder.className = 'privacy-media-placeholder';
+    const text = document.createElement('p'); text.textContent = dialog.dataset.blockedLabel!;
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'button';
+    button.textContent = dialog.dataset.settingsLabel!; button.addEventListener('click',open);
+    placeholder.append(text,button); frame.before(placeholder);
+   }
+   placeholder.hidden = allowed;
+   frame.hidden = !allowed;
+   if (!allowed) frame.removeAttribute('src');
+   else if (frame.dataset.privacySrc && !frame.hasAttribute('src')) frame.src = frame.dataset.privacySrc;
+  });
+ }
+ applyMediaPreference();
+ window.addEventListener(privacyChangeEvent,applyMediaPreference);
+ window.addEventListener('storage',event=>{
+  if(event.key === privacyStorageKey || event.key === null) window.dispatchEvent(new Event(privacyChangeEvent));
+ });
+</script>
+<style>
+ .privacy-banner {position:fixed;bottom:20px;left:24px;right:24px;z-index:50;display:flex;align-items:center;gap:32px;max-width:1320px;margin:auto;padding:24px 28px;background:var(--white);color:var(--ink);box-shadow:0 4px 40px #0002;border-radius:8px;}
+ .privacy-banner[hidden] {display:none}
+ .privacy-banner-copy {flex:1;min-width:0}
+ .privacy-banner h2 {font-size:1.1rem;font-weight:600;margin:0 0 8px;letter-spacing:-.02em}
+ .privacy-banner p {font-size:.85rem;line-height:1.65;color:var(--muted);margin:0}
+ .privacy-banner p a {text-underline-offset:3px}
+ .privacy-banner-actions {display:flex;gap:10px;flex-wrap:wrap}
+ .privacy-banner-actions .button {font-size:.85rem;min-height:44px;padding:10px 18px}
+ .privacy-banner :focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+ .privacy-banner .privacy-error {color:#a32929}
+ @media(max-width:900px) {.privacy-banner {align-items:stretch;flex-direction:column;gap:18px}}
+ @media(max-width:480px) {.privacy-banner {left:12px;right:12px;bottom:12px;padding:20px;max-height:70dvh;overflow-y:auto}.privacy-banner-actions {display:grid;grid-template-columns:1fr 1fr}.privacy-banner-actions > :last-child {grid-column:1/-1}}
+ .privacy-dialog { width: min(620px,calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 28px; border: 0; background: var(--paper); color: var(--ink); box-shadow: 0 24px 80px #0004; }
+ .privacy-dialog::backdrop { background: #0008; }
+ .privacy-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+ .privacy-heading h2 { font-size: clamp(1.6rem,4vw,2rem); margin: 0; }
+ .privacy-close { flex: none; width: 40px; height: 40px; border: 0; background: transparent; color: inherit; font-size: 1.8rem; }
+ .privacy-dialog p { color: var(--muted); font-size: .92rem; line-height: 1.6; }
+ .privacy-option { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px; margin-top: 16px; background: var(--white); }
+ .privacy-option h3 { font: 650 1rem/1.4 system-ui,sans-serif; margin: 0 0 8px; }
+ .privacy-option p { margin: 0; }
+ .privacy-option input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+ .privacy-required { flex: none; font-size: .8rem; font-weight: 600; }
+ .privacy-note { margin-block: 22px; }
+ .privacy-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+ .privacy-reject { background: var(--soft); color: var(--ink); border-color: transparent; }
+ .privacy-reject:hover { background: var(--line); }
+ .privacy-dialog :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+ .privacy-dialog .privacy-error { color: #a32929; }
+ @media(max-width: 480px) { .privacy-dialog { padding: 20px; } .privacy-option { padding: 14px; gap: 14px; } .privacy-actions .button { width: 100%; } }
+</style>

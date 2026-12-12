@@ -1,0 +1,24 @@
+---
+import Layout from '../../components/Layout.astro';
+import { getPagePaths, pagePath } from '../../lib/pagePaths';
+import { absolute, copy, locales, route, type Locale } from '../../lib/content';
+import { getCategories, getProducts, imageURL, name, primaryImage, translated, type Category, type Product } from '../../lib/catalogue';
+import ProductCatalogue from '../../components/ProductCatalogue.astro';
+
+const { category, locale, products } = Astro.props as { category: Category; locale: Locale; products: Product[] };
+await getPagePaths();
+const t = copy[locale];
+const categoryName = name(category, locale);
+const [allCategories, allProducts] = await Promise.all([getCategories(), getProducts()]);
+const activeCategories = allCategories.filter(item => allProducts.some(product => product.category_id === item.id));
+const path = (language: Locale) => pagePath('category',category.id,language,category.slug);
+const title = translated(category.translations, locale, 'meta_title') || `${categoryName} | ${t.navigation.product}`;
+const description = translated(category.translations, locale, 'meta_description') || t.categoryContent.metaDescription.replace('{category}', categoryName);
+const introduction = translated(category.translations, locale, 'description') || t.categoryContent.introduction.replace('{category}', categoryName);
+const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: categoryName, description, url: absolute(path(locale)) };
+const breadcrumbs=[{label:t.navigation.home,url:route(locale,'home')},{label:t.navigation.product,url:route(locale,'product')},{label:categoryName,url:path(locale)}];
+---
+
+<Layout locale={locale} page="product" title={title} description={description} canonicalPath={path(locale)} alternatePath={path} schema={schema} breadcrumbs={breadcrumbs}>
+  <div class="catalogue-page"><ProductCatalogue locale={locale} products={products} categories={activeCategories} selectedCategory={category.id} title={categoryName} description={introduction} breadcrumbs={breadcrumbs}/></div>
+</Layout>

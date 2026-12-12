@@ -1,0 +1,128 @@
+# Build and deployment ownership, Pages setup: .github/workflows/README.md and deployment/README.md
+name: Deploy API and admin to server
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Deploy application, or only synchronize DNS after configuring its token
+        type: choice
+        options: [deploy, dns]
+        default: deploy
+      commit:
+        description: Optional full source SHA to build; blank uses this revision
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: starpleats-server-production
+  cancel-in-progress: false
+
+jobs:
+  native:
+    environment: prod
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Validate native deployment inputs
+        env:
+          REVISION: ${{ inputs.commit || github.sha }}
+        run: |
+          [[ "$REVISION" =~ ^[a-f0-9]{40}$ ]] || { echo "Use a full commit SHA"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify deployment scripts
+        run: python -m unittest discover -s deployment/tests -p 'test_*.py' -v
+      - uses: actions/checkout@v4
+        if: (inputs.operation || 'deploy') == 'deploy'
+        with:
+          ref: ${{ inputs.commit || github.sha }}
+          path: native-source
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        if: (inputs.operation || 'deploy') == 'deploy'
+        with:
+          go-version-file: native-source/backend/go.mod
+          cache-dependency-path: native-source/backend/go.sum
+      - uses: actions/setup-node@v4
+        if: (inputs.operation || 'deploy') == 'deploy'
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: native-source/backend/web/package-lock.json
+      - name: Test API
+        if: (inputs.operation || 'deploy') == 'deploy'
+        working-directory: native-source/backend
+        run: go test ./...
+      - name: Build Linux amd64 binary
+        if: (inputs.operation || 'deploy') == 'deploy'
+        working-directory: native-source/backend
+        env:
+          CGO_ENABLED: '0'
+          GOOS: linux
+          GOARCH: amd64
+        run: |
+          mkdir -p ../../native-release
+          go build -trimpath -ldflags='-s -w' -o ../../native-release/server ./cmd/server
+      - name: Build admin
+        if: (inputs.operation || 'deploy') == 'deploy'
+        working-directory: native-source/backend/web
+        run: npm ci && npm run build
+      # The Astro storefront is not built here: it fetches /api/public content at
+      # build time and is published by Cloudflare Pages against the live API.
+      - name: Package release
+        if: (inputs.operation || 'deploy') == 'deploy'
+        working-directory: native-source
+        run: python ../deployment/package_native.py ../native-release
+      - uses: actions/upload-artifact@v4
+        if: (inputs.operation || 'deploy') == 'deploy'
+        with:
+          name: starpleats-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            native-release/release.tar.gz
+            native-release/release.sha256
+          retention-days: 7
+          if-no-files-found: error
+      # Default success() gate: build, tests, package and artifact upload must all pass
+      # before touching the server. The installer stages a release and rolls back
+      # the existing release/configuration if activation or health checks fail.
+      - name: Publish native release via official Baota Supervisor
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_MODE: ${{ vars.DEPLOY_MODE || 'baota' }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/www/app/starpleats' }}
+          DEPLOY_FRONTEND_MODE: cloudflare
+          DEPLOY_SITE_DOMAIN: ${{ vars.DEPLOY_SITE_DOMAIN }}
+          DEPLOY_WWW_DOMAIN: ${{ vars.DEPLOY_WWW_DOMAIN }}
+          DEPLOY_ADMIN_DOMAIN: ${{ vars.DEPLOY_ADMIN_DOMAIN }}
+          DEPLOY_API_DOMAIN: ${{ vars.DEPLOY_API_DOMAIN }}
+          DEPLOY_APP_PORT: ${{ vars.DEPLOY_APP_PORT }}
+          DEPLOY_ADMIN_PORT: ${{ vars.DEPLOY_ADMIN_PORT }}
+          DEPLOY_PROVISION_HOST_SERVICES: ${{ vars.DEPLOY_PROVISION_HOST_SERVICES }}
+          DEPLOY_TLS: ${{ vars.DEPLOY_TLS }}
+          DEPLOY_MANAGE_DNS: ${{ vars.DEPLOY_MANAGE_DNS }}
+          DEPLOY_DNS_PROXIED: ${{ vars.DEPLOY_DNS_PROXIED }}
+          DEPLOY_PUBLIC_IP: ${{ vars.DEPLOY_PUBLIC_IP }}
+          DEPLOY_ENV: ${{ secrets.DEPLOY_ENV }}
+          DEPLOY_TLS_BUNDLE: ${{ secrets.DEPLOY_TLS_BUNDLE }}
+          CLOUDFLARE_DNS_API_TOKEN: ${{ secrets.CLOUDFLARE_DNS_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
+          OPERATION: ${{ inputs.operation || 'deploy' }}
+        run: |
+          args=(--artifacts native-release)
+          if [[ "$OPERATION" == dns ]]; then args+=(--dns-only); fi
+          python deployment/remote_native.py "${args[@]}"

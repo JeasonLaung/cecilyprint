@@ -1,0 +1,155 @@
+.file-picker-layout {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  min-height: 520px;
+}
+
+.file-picker-tree-panel {
+  padding: 16px 10px;
+  overflow: auto;
+  border-right: 1px solid #f0f0f0;
+  background: #fafcff;
+}
+
+.file-picker-tree-panel > .ant-typography {
+  display: block;
+  padding: 0 8px 10px;
+}
+
+.file-picker-tree-panel .ant-tree {
+  background: transparent;
+  font-size: 13px;
+}
+
+.file-picker-tree-panel .ant-tree-treenode {
+  min-height: 24px;
+  padding: 0;
+}
+
+.file-picker-tree-panel .ant-tree-node-content-wrapper {
+  min-height: 24px;
+  padding: 0 4px;
+  line-height: 24px;
+}
+
+.file-picker-tree-panel .ant-tree-switcher {
+  width: 18px;
+  height: 24px;
+  line-height: 24px;
+}
+
+.file-picker-tree-panel .ant-tree-indent-unit {
+  width: 14px;
+}
+.file-picker-main { display: flex; min-width: 0; flex-direction: column; }
+
+.file-picker-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.file-picker-dropzone.ant-upload-wrapper {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+
+.file-picker-dropzone .ant-upload.ant-upload-drag {
+  display: flex;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.file-picker-dropzone .ant-upload-btn {
+  display: flex !important;
+  min-height: 0;
+  padding: 0 !important;
+  flex: 1;
+  flex-direction: column;
+  text-align: initial !important;
+}
+
+.file-picker-dropzone .ant-upload-drag-container {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.file-picker-dropzone .ant-upload-drag-hover {
+  background: #f0f7ff;
+}
+
+.file-picker-drop-hint {
+  padding: 8px 16px;
+  color: #8c8c8c;
+  border-bottom: 1px dashed #d9d9d9;
+  text-align: center;
+}
+
+.file-picker-content { min-height: 0; flex: 1; padding: 16px; overflow: auto; }
+.file-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 12px; }
+
+.file-picker-card {
+  position: relative;
+  min-width: 0;
+  padding: 9px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid #edf0f5;
+  border-radius: 8px;
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.file-picker-card:hover,
+.file-picker-card:focus-visible {
+  outline: none;
+  border-color: #91caff;
+  box-shadow: 0 3px 12px rgba(22, 119, 255, .12);
+}
+
+.file-picker-card.is-selected { border-color: #1677ff; box-shadow: 0 0 0 2px rgba(22, 119, 255, .12); }
+.file-picker-card.is-disabled { cursor: not-allowed; opacity: .45; }
+
+.file-picker-card-check {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  right: 14px;
+  pointer-events: none;
+}
+
+.file-picker-card-preview,
+.file-picker-card-file {
+  display: block;
+  width: 100%;
+  height: 112px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+}
+
+.file-picker-card-preview { object-fit: contain; background: #f5f5f5; }
+.file-picker-card-file { display: grid; place-items: center; color: #1677ff; background: #f0f7ff; font-size: 34px; }
+.file-picker-card-name, .file-picker-card-meta { display: block; }
+.file-picker-card-name { padding-right: 54px; }
+.file-picker-card-meta { margin-top: 3px; font-size: 12px; }
+.file-picker-card-actions { position: absolute; right: 4px; bottom: 2px; }
+.file-picker-pagination { display: flex; justify-content: flex-end; padding: 10px 16px; border-top: 1px solid #f0f0f0; }
+
+@media (max-width: 700px) {
+  .file-picker-modal { max-width: calc(100vw - 16px); }
+  .file-picker-layout { grid-template-columns: 1fr; }
+  .file-picker-tree-panel { max-height: 148px; border-right: 0; border-bottom: 1px solid #f0f0f0; }
+  .file-picker-toolbar { align-items: flex-start; flex-direction: column; }
+  .file-picker-toolbar > .ant-space { width: 100%; }
+  .file-picker-content { min-height: 360px; }
+}

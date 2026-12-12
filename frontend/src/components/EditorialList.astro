@@ -1,0 +1,19 @@
+---
+import { copy, route, type Locale } from '../lib/content';
+import { entryPath, type Entry, type EditorialType } from '../lib/editorial';
+import { imageURL } from '../lib/catalogue';
+interface Props { locale:Locale; page:EditorialType; entries:Entry[] }
+const {locale,page,entries}=Astro.props;
+const t=copy[locale];
+const data=t.pages[page];
+---
+<section class="editorial-list" aria-label={data.heading}>
+   <div class="section-heading"><div><span class="eyebrow">01 / {t.navigation[page]}</span><h2>{t.labels.latestArticles}</h2></div></div>
+   {entries.length?<div class="editorial-grid">{entries.map(entry=><article class="editorial-card">
+    {entry.cover_image&&<a href={entryPath(entry)}><img src={imageURL(entry.cover_image)} alt="" loading="lazy"/></a>}
+    {entry.icon&&<span class="editorial-icon" aria-hidden="true">{entry.icon}</span>}
+    <h2><a href={entryPath(entry)}>{entry.title}</a></h2><p>{entry.excerpt}</p>
+    {entry.published_at&&<time datetime={entry.published_at}>{new Intl.DateTimeFormat(locale==='es'?'es-ES':'en-GB',{dateStyle:'medium'}).format(new Date(entry.published_at))}</time>}
+    <a class="read-more" href={entryPath(entry)}>{t.labels.readArticle} →</a>
+   </article>)}</div>:<div class="empty-state"><h3>{t.labels.noArticlesTitle}</h3><p>{t.labels.noArticles}</p><a class="text-link" href={route(locale,'contact')}>{t.labels.contactAction} →</a></div>}
+  </section>

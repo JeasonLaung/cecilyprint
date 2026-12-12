@@ -1,0 +1,30 @@
+---
+import { copy, route, type Locale } from '../lib/content';
+import { imageURL, type SiteConfig } from '../lib/catalogue';
+import { getAboutPage } from '../lib/sitePage';
+interface Props { locale:Locale; config:SiteConfig }
+const {locale,config}=Astro.props;
+const t=copy[locale].homeIdentity;
+const about=await getAboutPage(locale);
+const images=[...(about?.body||'').matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(match=>match[1]);
+const image=images.find(url=>/workshop/i.test(decodeURIComponent(url)))||images[0]||'/images/sewing-detail.jpg';
+const metrics=config.homepage_metrics.filter(metric=>metric.icon!=='moq').map(metric=>metric.translations.find(row=>row.locale===locale&&row.value&&row.label)||metric.translations.find(row=>row.locale==='en'&&row.value&&row.label)).filter(Boolean);
+---
+<section class="home-identity wrap" aria-labelledby="home-identity-title">
+ <div class="identity-image"><img src={imageURL(image)} alt={t.imageAlt} loading="lazy"/></div>
+ <div class="identity-copy"><span class="eyebrow">{t.label}</span><h2 id="home-identity-title">{t.heading}</h2><p>{t.description}</p>
+  {metrics.length>0&&<dl class="identity-metrics" aria-label={copy[locale].homeContent.metricsLabel}>{metrics.map(metric=><div class="identity-metric"><dd>{metric!.value}</dd><dt>{metric!.label}</dt></div>)}</dl>}
+  <a class="button" href={route(locale,'about')}>{t.more} <span aria-hidden="true">→</span></a>
+ </div>
+</section>
+<style>
+ .home-identity{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:start;padding-block:64px 80px}
+ .identity-image img{display:block;width:100%;aspect-ratio:1.45;object-fit:cover}
+ .identity-copy h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.22;letter-spacing:-.025em;margin:16px 0}
+ .identity-copy>p{color:var(--muted);line-height:1.8;margin:0}
+ .identity-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:28px 0 32px}
+ .identity-metric{padding:22px 18px;background:var(--white);box-shadow:0 5px 28px #0000000b;text-align:center;min-width:0}
+ .identity-metric dd{margin:0 0 8px;color:var(--accent);font-size:clamp(1.5rem,2.8vw,2rem);font-weight:650;letter-spacing:-.04em;overflow-wrap:anywhere}
+ .identity-metric dt{font-size:.85rem;line-height:1.6;color:var(--ink)}
+ @media(max-width:760px){.home-identity{grid-template-columns:minmax(0,1fr);padding-block:36px 56px;gap:28px}.identity-metrics{gap:16px}.identity-metric{padding:20px 12px}}
+</style>

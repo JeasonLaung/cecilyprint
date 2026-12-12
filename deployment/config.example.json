@@ -1,0 +1,14 @@
+{
+  "mode": "baota",
+  "runtime": "native",
+  "root": "/www/app/starpleats",
+  "frontend_mode": "cloudflare",
+  "site_domain": "www.starpleats.com",
+  "www_domain": "",
+  "admin_domain": "admin.starpleats.com",
+  "api_domain": "api.starpleats.com",
+  "app_port": 17791,
+  "admin_port": 18081,
+  "provision_host_services": true,
+  "tls": true
+}

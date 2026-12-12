@@ -1,0 +1,21 @@
+name = "cecilprint-access-logs"
+account_id = "e3affa319203d2bb49634ac1567b0274"
+main = "log-consumer.mjs"
+compatibility_date = "2026-10-29"
+workers_dev = false
+
+[vars]
+BACKEND_ORIGIN = "https://cmclothes.wtch1.com"
+# Matches the source name configured in the admin. No database ID is needed.
+EDGE_LOG_SOURCE_NAME = "cloudflare-cecilprint"
+
+[[queues.consumers]]
+queue = "cecilprint-access"
+max_batch_size = 50
+max_batch_timeout = 10
+max_retries = 10
+retry_delay = 60
+dead_letter_queue = "cecilprint-access-dlq"
+
+[observability]
+enabled = true

@@ -1,0 +1,241 @@
+---
+interface ImageItem {
+  src: string
+  alt?: string
+}
+
+interface Props {
+  id: string
+  images: ImageItem[]
+  label?: string
+  previousLabel?: string
+  nextLabel?: string
+  closeLabel?: string
+  imagesLabel?: string
+  viewImageLabel?: string
+}
+
+const {
+  id,
+  images,
+  label = 'Product image gallery',
+  previousLabel = 'Previous image',
+  nextLabel = 'Next image',
+  closeLabel = 'Close image preview',
+  imagesLabel = 'All product images',
+  viewImageLabel = 'View image',
+} = Astro.props
+---
+
+{images.length > 0 && (
+  <dialog id={id} class:list={['image-lightbox', { 'image-lightbox--single': images.length === 1 }]} data-image-lightbox aria-label={label}>
+    <div class="image-lightbox__stage">
+      <button type="button" class="image-lightbox__button image-lightbox__prev" data-lightbox-control data-lightbox-prev aria-label={previousLabel}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+      </button>
+      <img class="image-lightbox__image" alt="" draggable="false" />
+      <button type="button" class="image-lightbox__button image-lightbox__next" data-lightbox-control data-lightbox-next aria-label={nextLabel}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+      </button>
+    </div>
+    <button type="button" class="image-lightbox__button image-lightbox__close" data-lightbox-control data-lightbox-close aria-label={closeLabel}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    </button>
+    <div class:list={['image-lightbox__thumbs', { 'image-lightbox__thumbs--single': images.length === 1 }]} aria-label={imagesLabel}>
+      {images.map((item, index) => (
+        <button type="button" class="image-lightbox__thumb" data-lightbox-control data-lightbox-index={index} aria-label={`${viewImageLabel} ${index + 1}`}>
+          <img src={item.src} alt={item.alt || ''} loading="lazy" decoding="async" width="88" height="84" />
+        </button>
+      ))}
+    </div>
+  </dialog>
+)}
+
+<style>
+  .image-lightbox { --lightbox-edge: clamp(20px, 3vw, 36px); position: fixed; inset: 0; z-index: 1000; box-sizing: border-box; grid-template-rows: minmax(0, 1fr) auto; gap: 20px; width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: var(--lightbox-edge); overflow: hidden; border: 0; background: transparent; color: #fff; }
+  .image-lightbox[open] { display: grid; }
+  :global(body:has(.image-lightbox[open])) { overflow: hidden; }
+  .image-lightbox:not([open]) { display: none; }
+  .image-lightbox::backdrop { background: rgba(13, 20, 34, .8); }
+  .image-lightbox__stage { position: relative; display: grid; min-height: 0; place-items: center; overflow: hidden; touch-action: none; }
+  .image-lightbox__image { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; transform-origin: center; transition: transform .08s ease-out; }
+  .image-lightbox__image.is-zoomed { cursor: grab; }
+  .image-lightbox__button { position: absolute; z-index: 1; display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; cursor: pointer; transition: background .2s ease; }
+  .image-lightbox__button:hover { background: rgba(255,255,255,.28); }
+  .image-lightbox__button svg { width: 22px; height: 22px; }
+  .image-lightbox__close { top: var(--lightbox-edge); right: var(--lightbox-edge); }
+  .image-lightbox__prev { left: 0; top: 50%; transform: translateY(-50%); }
+  .image-lightbox__next { right: 0; top: 50%; transform: translateY(-50%); }
+  .image-lightbox--single .image-lightbox__prev, .image-lightbox--single .image-lightbox__next { display: none; }
+  .image-lightbox__thumbs { display: flex; width: 100%; min-width: 0; height: 84px; gap: 8px; justify-content: center; overflow-x: auto; scrollbar-width: none; }
+  .image-lightbox__thumbs::-webkit-scrollbar { display: none; }
+  .image-lightbox__thumbs--single { display: none; }
+  .image-lightbox__thumb { flex: 0 0 88px; height: 84px; overflow: hidden; padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; opacity: .6; transition: border-color .2s, opacity .2s; }
+  .image-lightbox__thumb:hover, .image-lightbox__thumb.is-active { opacity: 1; }
+  .image-lightbox__thumb.is-active { border-color: var(--gold); }
+  .image-lightbox__thumb img { display: block; width: 100%; height: 100%; box-sizing: border-box; padding: 3px; object-fit: contain; }
+  @media (max-width: 600px) { .image-lightbox { --lightbox-edge: 12px; gap: 12px; } .image-lightbox__button { width: 40px; height: 40px; } .image-lightbox__thumbs { height: 64px; justify-content: start; } .image-lightbox__thumb { flex-basis: 68px; height: 64px; } }
+  @media (prefers-reduced-motion: reduce) { .image-lightbox__image, .image-lightbox__button, .image-lightbox__thumb { transition: none; } }
+</style>
+
+<script>
+  function initImageLightboxes() {
+    document.querySelectorAll<HTMLDialogElement>('[data-image-lightbox]').forEach((dialog) => {
+      if (dialog.dataset.initialized) return
+      dialog.dataset.initialized = 'true'
+
+      const stage = dialog.querySelector<HTMLElement>('.image-lightbox__stage')
+      const image = dialog.querySelector<HTMLImageElement>('.image-lightbox__image')
+      const thumbs = [...dialog.querySelectorAll<HTMLButtonElement>('[data-lightbox-index]')]
+      const sources = thumbs.length
+        ? thumbs.map((thumb) => thumb.querySelector<HTMLImageElement>('img'))
+        : []
+      if (!stage || !image) return
+
+      let index = 0
+      let scale = 1
+      let pan = { x: 0, y: 0 }
+      let dragStart: { x: number; y: number; panX: number; panY: number } | null = null
+      let pinchStart: { distance: number; scale: number; contentX: number; contentY: number } | null = null
+      const pointers = new Map<number, { x: number; y: number }>()
+      let didPinch = false
+      let didDrag = false
+
+      const center = () => {
+        const rect = stage.getBoundingClientRect()
+        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+      }
+      const applyTransform = () => {
+        image.style.transform = `translate(${pan.x}px, ${pan.y}px) scale(${scale})`
+        image.classList.toggle('is-zoomed', scale > 1.01)
+      }
+      const fitImage = () => {
+        const rect = stage.getBoundingClientRect()
+        image.style.maxWidth = `${rect.width}px`
+        image.style.maxHeight = `${rect.height}px`
+      }
+      const zoomAt = (nextScale: number, point: { x: number; y: number }) => {
+        const next = Math.min(4, Math.max(1, nextScale))
+        const stageCenter = center()
+        const contentX = (point.x - stageCenter.x - pan.x) / scale
+        const contentY = (point.y - stageCenter.y - pan.y) / scale
+        scale = next
+        pan = next === 1 ? { x: 0, y: 0 } : { x: point.x - stageCenter.x - contentX * scale, y: point.y - stageCenter.y - contentY * scale }
+        applyTransform()
+      }
+      const show = (next: number) => {
+        const sourceCount = sources.length || Number(dialog.dataset.imageCount || 0)
+        if (!sourceCount) return
+        index = (next + sourceCount) % sourceCount
+        const source = sources[index]
+        image.src = source?.src || ''
+        image.alt = source?.alt || ''
+        thumbs.forEach((thumb, thumbIndex) => thumb.classList.toggle('is-active', thumbIndex === index))
+        thumbs[index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
+        scale = 1
+        pan = { x: 0, y: 0 }
+        applyTransform()
+        requestAnimationFrame(fitImage)
+      }
+      const open = (next: number) => {
+        if (!dialog.open) dialog.showModal()
+        show(next)
+      }
+      const close = () => {
+        if (dialog.open) dialog.close()
+      }
+
+      image.addEventListener('load', () => requestAnimationFrame(fitImage))
+      image.addEventListener('dragstart', (event) => event.preventDefault())
+      window.addEventListener('resize', fitImage)
+      dialog.querySelector('[data-lightbox-close]')?.addEventListener('click', close)
+      dialog.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => show(index - 1))
+      dialog.querySelector('[data-lightbox-next]')?.addEventListener('click', () => show(index + 1))
+      thumbs.forEach((thumb) => thumb.addEventListener('click', () => show(Number(thumb.dataset.lightboxIndex))))
+      dialog.addEventListener('pointerdown', () => {
+        if (pointers.size === 0) { didDrag = false; didPinch = false }
+      }, { capture: true })
+      dialog.addEventListener('click', (event) => {
+        if (didDrag || didPinch || (event.target as Element).closest('[data-lightbox-control]')) return
+        const rect = image.getBoundingClientRect()
+        const insideImage = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom
+        if (!insideImage) close()
+      })
+      dialog.addEventListener('close', () => { pointers.clear(); pinchStart = null; dragStart = null })
+      dialog.addEventListener('wheel', (event) => {
+        event.preventDefault()
+        zoomAt(scale + (event.deltaY < 0 ? .2 : -.2), { x: event.clientX, y: event.clientY })
+      }, { passive: false })
+      dialog.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') show(index - 1)
+        if (event.key === 'ArrowRight') show(index + 1)
+      })
+
+      stage.addEventListener('dblclick', (event) => zoomAt(scale > 1 ? 1 : 2, { x: event.clientX, y: event.clientY }))
+      stage.addEventListener('pointerdown', (event) => {
+        if ((event.target as HTMLElement).closest('[data-lightbox-control]')) return
+        event.preventDefault()
+        stage.setPointerCapture(event.pointerId)
+        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
+        if (pointers.size === 1) {
+          dragStart = { x: event.clientX, y: event.clientY, panX: pan.x, panY: pan.y }
+          didPinch = false
+        } else if (pointers.size === 2) {
+          const [first, second] = [...pointers.values()]
+          const midpoint = { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 }
+          const stageCenter = center()
+          pinchStart = { distance: Math.hypot(first.x - second.x, first.y - second.y), scale, contentX: (midpoint.x - stageCenter.x - pan.x) / scale, contentY: (midpoint.y - stageCenter.y - pan.y) / scale }
+          dragStart = null
+          didPinch = true
+        }
+      })
+      stage.addEventListener('pointermove', (event) => {
+        if (!pointers.has(event.pointerId)) return
+        if (dragStart && Math.hypot(event.clientX - dragStart.x, event.clientY - dragStart.y) > 5) didDrag = true
+        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
+        if (pointers.size === 2 && pinchStart) {
+          const [first, second] = [...pointers.values()]
+          const midpoint = { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 }
+          const stageCenter = center()
+          scale = Math.min(4, Math.max(1, pinchStart.scale * Math.hypot(first.x - second.x, first.y - second.y) / pinchStart.distance))
+          pan = { x: midpoint.x - stageCenter.x - pinchStart.contentX * scale, y: midpoint.y - stageCenter.y - pinchStart.contentY * scale }
+          applyTransform()
+        } else if (pointers.size === 1 && dragStart && scale > 1.01) {
+          pan = { x: dragStart.panX + event.clientX - dragStart.x, y: dragStart.panY + event.clientY - dragStart.y }
+          applyTransform()
+        }
+      })
+      const finishPointer = (event: PointerEvent) => {
+        const start = dragStart
+        pointers.delete(event.pointerId)
+        if (pointers.size === 1) {
+          const remaining = [...pointers.values()][0]
+          dragStart = { x: remaining.x, y: remaining.y, panX: pan.x, panY: pan.y }
+          pinchStart = null
+          return
+        }
+        if (pointers.size === 0) {
+          if (!didPinch && start && scale <= 1.01) {
+            const distance = event.clientX - start.x
+            if (Math.abs(distance) > 50) show(index + (distance < 0 ? 1 : -1))
+          }
+          pinchStart = null
+          dragStart = null
+        }
+      }
+      stage.addEventListener('pointerup', finishPointer)
+      stage.addEventListener('pointercancel', finishPointer)
+
+      document.querySelectorAll<HTMLElement>(`[data-image-lightbox-open="${CSS.escape(dialog.id)}"]`).forEach((trigger) => {
+        trigger.addEventListener('click', (event) => { event.preventDefault(); open(Number(trigger.dataset.imageLightboxIndex || 0)); })
+      })
+      window.addEventListener('image-lightbox:open', ((event: CustomEvent<{ id: string; index: number }>) => {
+        if (event.detail?.id === dialog.id) open(event.detail.index)
+      }) as EventListener)
+      show(0)
+    })
+  }
+
+  initImageLightboxes()
+  document.addEventListener('astro:page-load', initImageLightboxes)
+</script>

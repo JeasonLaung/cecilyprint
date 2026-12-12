@@ -1,0 +1,9 @@
+---
+import type { Locale } from '../lib/content';
+interface Crumb { label:string; url:string }
+interface Props { locale:Locale; crumbs:Crumb[] }
+const {locale,crumbs}=Astro.props;
+---
+<nav class="breadcrumbs" aria-label={locale==='es'?'Ruta de navegación':'Breadcrumb'}>
+ <ol>{crumbs.map((crumb,index)=><li>{index<crumbs.length-1?<a href={crumb.url}>{crumb.label}</a>:<span aria-current="page">{crumb.label}</span>}</li>)}</ol>
+</nav>

@@ -1,0 +1,35 @@
+---
+import ProductTemplate from '../_templates/Product.astro';
+import CategoryTemplate from '../_templates/Category.astro';
+import ArticleTemplate from '../_templates/Article.astro';
+import { getCategories, getProducts, type Category, type Product } from '../../lib/catalogue';
+import { locales, type Locale } from '../../lib/content';
+import { getEntries, type Entry } from '../../lib/editorial';
+import { getPagePaths, hasCustomPath, pagePath } from '../../lib/pagePaths';
+
+type Props = {kind:'product';locale:Locale;product:Product} | {kind:'category';locale:Locale;category:Category;products:Product[]} | {kind:'article';locale:Locale;entry:Entry;alternateLocales:Locale[]};
+
+export async function getStaticPaths() {
+  await getPagePaths();
+  const [products,categories,blogsEn,blogsEs,knowledgeEn,knowledgeEs]=await Promise.all([
+    getProducts(),getCategories(),getEntries('blog','en'),getEntries('blog','es'),getEntries('knowledge','en'),getEntries('knowledge','es'),
+  ]);
+  const groups:{type:'blog'|'knowledge';locale:Locale;entries:Entry[];alternates:Entry[]}[]=[
+    {type:'blog',locale:'en',entries:blogsEn,alternates:blogsEs},
+    {type:'blog',locale:'es',entries:blogsEs,alternates:blogsEn},
+    {type:'knowledge',locale:'en',entries:knowledgeEn,alternates:knowledgeEs},
+    {type:'knowledge',locale:'es',entries:knowledgeEs,alternates:knowledgeEn},
+  ];
+  const rest=(path:string,locale:Locale)=>path.slice(`/${locale}/`.length).replace(/\/$/,'');
+  return [
+    ...locales.flatMap(locale=>products.filter(product=>hasCustomPath('product',product.id,locale)&&pagePath('product',product.id,locale,product.slug).startsWith(`/${locale}/`)).map(product=>({params:{lang:locale,path:rest(pagePath('product',product.id,locale,product.slug),locale)},props:{kind:'product' as const,locale,product}}))),
+    ...locales.flatMap(locale=>categories.filter(category=>hasCustomPath('category',category.id,locale)&&pagePath('category',category.id,locale,category.slug).startsWith(`/${locale}/`)).map(category=>({params:{lang:locale,path:rest(pagePath('category',category.id,locale,category.slug),locale)},props:{kind:'category' as const,locale,category,products:products.filter(product=>product.category_id===category.id)}}))),
+    ...groups.flatMap(group=>group.entries.filter(entry=>hasCustomPath(group.type,entry.id,group.locale)&&pagePath(group.type,entry.id,group.locale,entry.slug).startsWith(`/${group.locale}/`)).map(entry=>({params:{lang:group.locale,path:rest(pagePath(group.type,entry.id,group.locale,entry.slug),group.locale)},props:{kind:'article' as const,locale:group.locale,entry,alternateLocales:[group.locale,...(group.alternates.some(other=>other.slug===entry.slug)?[group.locale==='en'?'es':'en' as Locale]:[])]}}))),
+  ];
+}
+
+const props=Astro.props as Props;
+---
+{props.kind==='product'&&<ProductTemplate product={props.product} locale={props.locale}/>}
+{props.kind==='category'&&<CategoryTemplate category={props.category} locale={props.locale} products={props.products}/>}
+{props.kind==='article'&&<ArticleTemplate entry={props.entry} alternateLocales={props.alternateLocales}/>}

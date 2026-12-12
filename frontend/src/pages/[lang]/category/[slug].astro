@@ -1,0 +1,14 @@
+---
+import CategoryTemplate from '../../_templates/Category.astro';
+import { getCategories, getProducts, type Category, type Product } from '../../../lib/catalogue';
+import { locales, type Locale } from '../../../lib/content';
+import { getPagePaths, hasCustomPath } from '../../../lib/pagePaths';
+export async function getStaticPaths() {
+  await getPagePaths();
+  const categories=await getCategories();
+  const products=await getProducts();
+  return categories.flatMap(category=>locales.filter(locale=>!hasCustomPath('category',category.id,locale)).map(locale=>({params:{lang:locale,slug:category.slug},props:{category,locale,products:products.filter(product=>product.category_id===category.id)}})));
+}
+const {category,locale,products}=Astro.props as {category:Category;locale:Locale;products:Product[]};
+---
+<CategoryTemplate category={category} locale={locale} products={products}/>

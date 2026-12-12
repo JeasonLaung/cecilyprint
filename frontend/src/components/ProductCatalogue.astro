@@ -1,0 +1,51 @@
+---
+import { copy, route, type Locale } from '../lib/content';
+import { imageURL, name, primaryImage, translated, type Category, type Product } from '../lib/catalogue';
+import ProductCard from './ProductCard.astro';
+import { pagePath } from '../lib/pagePaths';
+interface Props { locale:Locale; products:Product[]; categories:Category[]; selectedCategory?:number; title:string; description:string; breadcrumbs:{label:string;url:string}[] }
+const {locale,products,categories,selectedCategory,title,description,breadcrumbs}=Astro.props;
+const t=copy[locale];
+const labels=locale==='es'?{categories:'Categorías',details:'Ver detalles',previous:'Anterior',next:'Siguiente',page:'Página',pagination:'Páginas de productos'}:{categories:'Categories',details:'More detail',previous:'Previous',next:'Next',page:'Page',pagination:'Product pages'};
+---
+<header class="catalogue-banner">
+ <div class="wrap"><div class="catalogue-title"><nav class="breadcrumbs" aria-label={locale==='es'?'Ruta de navegación':'Breadcrumb'}><ol>{breadcrumbs.map(crumb=><li><a href={crumb.url}>{crumb.label}</a></li>)}</ol></nav><h1>{title}</h1></div></div>
+</header>
+<section class="catalogue-surface" aria-label={title}>
+ <div class="wrap catalogue-layout">
+  <aside class="catalogue-sidebar"><h2>{labels.categories}</h2><nav aria-label={labels.categories}>
+   <a href={route(locale,'product')} aria-current={!selectedCategory?'page':undefined}>{t.labels.allProducts}</a>
+   {categories.map(category=><a href={pagePath('category',category.id,locale,category.slug)} aria-current={selectedCategory===category.id?'page':undefined}>{name(category,locale)}</a>)}
+  </nav></aside>
+  <div class="catalogue-results" data-catalogue>
+   <div class="catalogue-toolbar"><p>{t.labels.productCount.replace('{count}',String(products.length))}</p></div>
+   {products.length?<>
+    <div class="catalogue-grid">{products.map(product=><ProductCard product={product} locale={locale}/>)}</div>
+    <nav class="catalogue-pagination" aria-label={labels.pagination} hidden data-pagination>
+     <button type="button" data-previous>{labels.previous}</button><span aria-live="polite" data-page-label data-label={labels.page}></span><button type="button" data-next>{labels.next}</button>
+    </nav>
+   </>:<div class="empty-state"><h2>{t.labels.noProductsTitle}</h2><p>{t.labels.noProducts}</p><a class="button" href={route(locale,'contact')}>{t.labels.contactAction}</a></div>}
+   <p class="catalogue-description">{description}</p>
+  </div>
+ </div>
+</section>
+<script>
+ document.querySelectorAll<HTMLElement>('[data-catalogue]').forEach(catalogue=>{
+  const items=[...catalogue.querySelectorAll<HTMLElement>('[data-catalogue-item]')];
+  const pager=catalogue.querySelector<HTMLElement>('[data-pagination]');
+  const previous=catalogue.querySelector<HTMLButtonElement>('[data-previous]');
+  const next=catalogue.querySelector<HTMLButtonElement>('[data-next]');
+  const label=catalogue.querySelector<HTMLElement>('[data-page-label]');
+  const size=24,total=Math.ceil(items.length/size);let page=1;
+  if(total<=1||!pager||!previous||!next||!label)return;
+  const render=(scroll=false)=>{
+   items.forEach((item,index)=>item.hidden=index<(page-1)*size||index>=page*size);
+   previous.disabled=page===1;next.disabled=page===total;
+   label.textContent=`${label.dataset.label} ${page} / ${total}`;
+   if(scroll){catalogue.scrollIntoView({block:'start'});catalogue.querySelector<HTMLAnchorElement>('.catalogue-tile:not([hidden]) a')?.focus({preventScroll:true});}
+  };
+  previous.addEventListener('click',()=>{if(page>1){page--;render(true);}});
+  next.addEventListener('click',()=>{if(page<total){page++;render(true);}});
+  pager.hidden=false;render();
+ });
+</script>

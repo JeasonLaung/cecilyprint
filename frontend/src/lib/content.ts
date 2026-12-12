@@ -1,0 +1,10 @@
+import en from '../content/en.json';
+import es from '../content/es.json';
+export const locales = ['en','es'] as const;
+export const pages = ['home','about','product','blog','knowledge','contact'] as const;
+export type Locale = typeof locales[number];
+export type Page = typeof pages[number];
+export const copy = {en,es};
+export const route = (locale:Locale,page:Page) => `/${locale}/${page === 'home' ? '' : `${page}/`}`;
+export const site = import.meta.env.PUBLIC_SITE_URL || 'https://cecilprint.pages.dev';
+export const absolute = (path:string) => new URL(path,site).href;

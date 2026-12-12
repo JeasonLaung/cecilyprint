@@ -1,0 +1,13 @@
+---
+import Article from '../../_templates/Article.astro';
+import { locales, type Locale } from '../../../lib/content';
+import { getEntries, type Entry } from '../../../lib/editorial';
+import { getPagePaths, hasCustomPath } from '../../../lib/pagePaths';
+export async function getStaticPaths(){
+ await getPagePaths();
+ const groups=await Promise.all(locales.map(locale=>getEntries('knowledge',locale)));
+ return groups.flatMap((entries,index)=>entries.filter(entry=>!hasCustomPath('knowledge',entry.id,locales[index])).map(entry=>({params:{lang:locales[index],slug:entry.slug},props:{entry,alternateLocales:locales.filter(locale=>groups[locales.indexOf(locale)].some(candidate=>candidate.slug===entry.slug))}})));
+}
+const {entry,alternateLocales}=Astro.props as {entry:Entry;alternateLocales:Locale[]};
+---
+<Article entry={entry} alternateLocales={alternateLocales}/>

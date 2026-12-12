@@ -1,0 +1,33 @@
+---
+import ProductTemplate from './_templates/Product.astro';
+import CategoryTemplate from './_templates/Category.astro';
+import ArticleTemplate from './_templates/Article.astro';
+import { getCategories, getProducts, type Category, type Product } from '../lib/catalogue';
+import { getEntries, type Entry } from '../lib/editorial';
+import { getPagePaths, hasCustomPath, pagePath } from '../lib/pagePaths';
+import type { Locale } from '../lib/content';
+
+type Props = {kind:'product';product:Product} | {kind:'category';category:Category;products:Product[]} | {kind:'article';entry:Entry;alternateLocales:Locale[]};
+
+export async function getStaticPaths() {
+  await getPagePaths();
+  const [products,categories,blogsEn,blogsEs,knowledgeEn,knowledgeEs]=await Promise.all([
+    getProducts(),getCategories(),getEntries('blog','en'),getEntries('blog','es'),getEntries('knowledge','en'),getEntries('knowledge','es'),
+  ]);
+  const rootPath=(kind:'product'|'category'|'blog'|'knowledge',id:number,slug:string)=>{
+    const path=pagePath(kind,id,'en',slug);
+    return hasCustomPath(kind,id,'en')&&!path.startsWith('/en/')?path.slice(1,-1):null;
+  };
+  return [
+    ...products.flatMap(product=>{const path=rootPath('product',product.id,product.slug);return path?[{params:{path},props:{kind:'product' as const,product}}]:[]}),
+    ...categories.flatMap(category=>{const path=rootPath('category',category.id,category.slug);return path?[{params:{path},props:{kind:'category' as const,category,products:products.filter(product=>product.category_id===category.id)}}]:[]}),
+    ...blogsEn.flatMap(entry=>{const path=rootPath('blog',entry.id,entry.slug);return path?[{params:{path},props:{kind:'article' as const,entry,alternateLocales:blogsEs.some(other=>other.slug===entry.slug)?['en','es'] as Locale[]:['en'] as Locale[]}}]:[]}),
+    ...knowledgeEn.flatMap(entry=>{const path=rootPath('knowledge',entry.id,entry.slug);return path?[{params:{path},props:{kind:'article' as const,entry,alternateLocales:knowledgeEs.some(other=>other.slug===entry.slug)?['en','es'] as Locale[]:['en'] as Locale[]}}]:[]}),
+  ];
+}
+
+const props=Astro.props as Props;
+---
+{props.kind==='product'&&<ProductTemplate product={props.product} locale="en"/>}
+{props.kind==='category'&&<CategoryTemplate category={props.category} locale="en" products={props.products}/>}
+{props.kind==='article'&&<ArticleTemplate entry={props.entry} alternateLocales={props.alternateLocales}/>}

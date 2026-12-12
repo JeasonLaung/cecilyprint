@@ -1,0 +1,16 @@
+---
+import {type Locale} from '../lib/content';
+import {imageURL,name,primaryImage,translated,type Product} from '../lib/catalogue';
+import {pagePath} from '../lib/pagePaths';
+import Icon from './Icon.astro';
+interface Props {product:Product;locale:Locale;heading?:'h2'|'h3'}
+const {product,locale,heading:Heading='h2'}=Astro.props;
+const image=primaryImage(product)||product.images?.[0];
+const href=pagePath('product',product.id,locale,product.slug);
+const label=locale==='es'?'Ver detalles':'More detail';
+---
+<article class="catalogue-tile" data-catalogue-item>
+ <a class="catalogue-photo" href={href} aria-label={name(product,locale)}>{image?<img src={imageURL(image.url)} alt={translated(image.translations,locale,'alt')||name(product,locale)} loading="lazy"/>:<span class="image-placeholder">Starpleats</span>}</a>
+ <Heading><a href={href} title={name(product,locale)}>{name(product,locale)}</a></Heading>
+ <a class="button" href={href} aria-label={`${label}: ${name(product,locale)}`}>{label}<Icon name="arrow-right" size={16}/></a>
+</article>

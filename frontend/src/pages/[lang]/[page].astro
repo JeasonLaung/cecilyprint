@@ -1,0 +1,7 @@
+---
+import PageTemplate from '../_templates/Page.astro';
+import { locales, pages, type Locale, type Page } from '../../lib/content';
+export function getStaticPaths(){ return locales.flatMap(locale=>pages.filter(page=>page!=='home').map(page=>({params:{lang:locale,page},props:{locale,page}}))) }
+const {locale,page}=Astro.props as {locale:Locale;page:Page};
+---
+<PageTemplate locale={locale} page={page}/>

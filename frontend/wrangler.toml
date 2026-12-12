@@ -1,0 +1,20 @@
+name = "cecilprint"
+account_id = "e3affa319203d2bb49634ac1567b0274"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-10-29"
+
+# Pages reads this file as its configuration source; keep public build settings here.
+[vars]
+NODE_VERSION = "24"
+SKIP_DEPENDENCY_INSTALL = "1"
+PUBLIC_SITE_URL = "https://cecilprint.pages.dev"
+BUILD_API_BASE = "https://cmclothes.wtch1.com"
+CLOUDFLARE_BACKEND_ORIGIN = "https://cmclothes.wtch1.com"
+CLOUDFLARE_ACCESS_LOGGING = "false"
+EDGE_LOG_SOURCE_NAME = "cloudflare-cecilprint"
+
+# Direct delivery needs matching EDGE_LOG_TOKEN secrets on Pages and the backend.
+# Optional queue transport; the direct-delivery trial does not need this binding.
+# [[queues.producers]]
+# binding = "ACCESS_LOG_QUEUE"
+# queue = "cecilprint-access"

@@ -1,0 +1,25 @@
+---
+import Layout from '../../components/Layout.astro';
+import ArticleContent from '../../components/ArticleContent.astro';
+import { absolute, copy, route, type Locale } from '../../lib/content';
+import { entryPath, getEntries, type Entry } from '../../lib/editorial';
+import { imageURL } from '../../lib/catalogue';
+import { getPagePaths } from '../../lib/pagePaths';
+import CompactIntro from '../../components/CompactIntro.astro';
+interface Props { entry: Entry; alternateLocales: Locale[] }
+const {entry,alternateLocales}=Astro.props;
+await getPagePaths();
+const locale=entry.locale, t=copy[locale];
+const description=entry.seo_description||entry.excerpt||entry.title;
+const title=entry.seo_title||entry.title;
+const alternateEntries=await Promise.all(alternateLocales.map(async language=>language===locale?entry:(await getEntries(entry.type,language)).find(candidate=>candidate.slug===entry.slug)));
+const path=(language:Locale)=>entryPath(alternateEntries[alternateLocales.indexOf(language)]||entry);
+const schema={'@context':'https://schema.org','@type':entry.type==='blog'?'BlogPosting':'Article',headline:entry.title,description,image:entry.cover_image?absolute(imageURL(entry.cover_image)):undefined,datePublished:entry.published_at||undefined,author:entry.author?{'@type':'Person',name:entry.author}:undefined,mainEntityOfPage:absolute(entryPath(entry))};
+const breadcrumbs=[{label:t.navigation.home,url:route(locale,'home')},{label:t.navigation[entry.type],url:route(locale,entry.type)},{label:entry.title,url:entryPath(entry)}];
+---
+<Layout locale={locale} page={entry.type} title={title} description={description} canonicalPath={entryPath(entry)} alternatePath={path} alternateLocales={alternateLocales} schema={schema} breadcrumbs={breadcrumbs}>
+ <article class="wrap article-page">
+  <CompactIntro title={entry.title} description={entry.excerpt||description} image={entry.cover_image?imageURL(entry.cover_image):'/images/pleated-texture.jpg'} imageAlt={entry.title}/>
+  <ArticleContent entry={entry}/>
+ </article>
+</Layout>

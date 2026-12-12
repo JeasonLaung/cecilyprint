@@ -1,0 +1,22 @@
+---
+interface Props { name?:string; size?:number; class?:string }
+const {name='arrow-right',size=18,class:className=''}=Astro.props;
+const paths:Record<string,string>={
+ 'arrow-right':'M4 12h16m-6-6 6 6-6 6',
+ 'arrow-up-right':'M6 18 18 6M6 6h12v12',
+ 'chevron-down':'m6 9 6 6 6-6',
+ 'upload':'M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5',
+ 'mail':'M3 5h18v14H3V5Zm0 0 9 8 9-8',
+ 'phone':'M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 2-2 3-4 2C9 19 5 15 3 7c-1-2 0-4 2-4Z',
+ 'close':'m6 6 12 12M6 18 18 6',
+ 'chevron-left':'m15 6-6 6 6 6',
+ 'chevron-right':'m9 6 6 6-6 6',
+ 'search':'M21 21l-6-6M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',
+ 'check':'m5 12 4 4L19 6',
+ 'design':'m16 3 5 5-13 13H3v-5L16 3Zm-2 2 5 5M3 21h18',
+ 'collection':'M4 5h6v6H4V5Zm10 0h6v6h-6V5ZM4 15h6v6H4v-6Zm10 0h6v6h-6v-6',
+ 'production':'M3 21V10l6-3v5l6-3v12M3 21h18M17 21V4h3l1 17M6 16v2m6-2v2',
+ 'support':'M4 13v-1a8 8 0 0 1 16 0v1M4 12H2v7h4v-7H4Zm16 0h2v7h-4v-7h2Zm0 7c0 2-3 3-7 3',
+};
+---
+<svg class:list={['ui-icon',className]} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={paths[name]||paths['arrow-right']}/></svg>

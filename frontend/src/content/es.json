@@ -1,0 +1,405 @@
+{
+  "locale": "es",
+  "language": "Español",
+  "gallery": {
+    "label": "Dentro de Starpleats",
+    "heading": "Nuestros plisados de cerca",
+    "intro": "Descubre los detalles de nuestros productos, las texturas plisadas y momentos entre bastidores en fotos y vídeos.",
+    "images": "Galería de imágenes",
+    "videos": "Galería de vídeos",
+    "image": "Foto de Starpleats",
+    "video": "Vídeo de Starpleats",
+    "openImage": "Abrir imagen completa",
+    "previous": "Elementos anteriores de la galería",
+    "next": "Elementos siguientes de la galería"
+  },
+  "navigation": {
+    "home": "Inicio",
+    "about": "Nosotros",
+    "product": "Productos",
+    "blog": "Blog",
+    "contact": "Contacto",
+    "knowledge": "Guía"
+  },
+  "footer": "Desarrollo y fabricación de prendas plisadas a medida",
+  "contactEmail": "sales@starpleats.com",
+  "pages": {
+    "home": {
+      "title": "Fabricante de prendas plisadas a medida",
+      "description": "Starpleats fabrica prendas plisadas a medida para marcas y diseñadores. Desarrollo OEM y ODM, selección de tejidos, muestras y producción en serie.",
+      "heading": "Fabricante de prendas plisadas a medida",
+      "intro": "Da vida a tu colección con plisados a medida, selección de tejidos y desarrollo de prendas. Servicio OEM y ODM, desde tu propuesta de diseño hasta las muestras y la producción en serie.",
+      "sections": []
+    },
+    "about": {
+      "title": "Sobre nuestra fabricación de prendas plisadas",
+      "description": "Conozca al equipo de Starpleats y nuestro proceso de diseño, patronaje, muestras, plisado a máquina y a mano, y producción de prendas plisadas al por mayor.",
+      "heading": "Prendas plisadas, de la idea a la producción",
+      "intro": "Oucuisheng Trading (ShenZhen) Co., Ltd. desarrolla prendas plisadas personalizadas para marcas, diseñadores y mayoristas. Nuestro equipo acompaña cada etapa, desde el diseño del plisado y el patronaje hasta las muestras y la producción en serie.",
+      "sections": [
+        {
+          "heading": "Desarrolle un ajuste flexible",
+          "body": "La elasticidad de algunos tejidos plisados permite que un modelo abarque más tallas. Podemos comprobar el ajuste mediante muestras antes de desarrollar varias tallas o confirmar un pedido mayor."
+        },
+        {
+          "heading": "Cree un plisado distintivo",
+          "body": "Explore más de 50 tipos y estilos de plisado, adapte un patrón existente o combine técnicas para desarrollar un diseño propio de su colección."
+        },
+        {
+          "heading": "De la muestra al pedido",
+          "body": "El patronaje, el corte, la estampación, el plisado a máquina y a mano y la confección se coordinan con las muestras y el control de calidad de la producción."
+        }
+      ]
+    },
+    "product": {
+      "title": "Colección de prendas plisadas a medida",
+      "description": "Descubre diseños de prendas y técnicas de plisado de Starpleats. Inspírate para tu colección y consulta tejidos, muestras y producción a medida.",
+      "heading": "Colección de prendas plisadas a medida",
+      "intro": "Explora diseños y técnicas de plisado para tu próxima colección. Comparte un modelo de referencia para definir materiales, detalles y muestras.",
+      "sections": []
+    },
+    "blog": {
+      "title": "Diseño y fabricación de prendas plisadas",
+      "description": "Artículos de Starpleats sobre diseño de prendas plisadas a medida, tejidos, técnicas de plisado, muestras y fabricación.",
+      "heading": "Historias detrás de los estilos",
+      "intro": "Ideas y notas prácticas sobre prendas plisadas, materiales y compras para una colección.",
+      "sections": []
+    },
+    "contact": {
+      "title": "Contacta con tu fabricante de prendas plisadas a medida",
+      "description": "Inicia tu proyecto de prendas plisadas con Starpleats. Comparte diseños, imágenes de referencia, tejidos y cantidades para definir muestras y producción.",
+      "heading": "Hablemos de su colección",
+      "intro": "Comparte tu propuesta, imágenes de referencia y cantidades. Te ayudamos a planificar tejidos, muestras y producción.",
+      "sections": []
+    },
+    "knowledge": {
+      "title": "Guía de fabricación de prendas plisadas a medida",
+      "description": "Guías sobre técnicas de plisado, especificaciones, muestras y planificación de la producción de prendas a medida.",
+      "heading": "Guía para comprar ropa plisada",
+      "intro": "Consejos sobre plisados, detalles de prendas, muestras y preparación de tu proyecto de fabricación a medida.",
+      "sections": []
+    }
+  },
+  "aboutContent": {
+    "heroImageAlt": "Tejidos y diseños de prendas plisadas",
+    "identityLabel": "Nuestro trabajo",
+    "identityHeading": "Especialistas en prendas plisadas",
+    "identityText": "Nuestros patronistas cuentan con 17 años de experiencia en prendas plisadas. Colaboramos con marcas y compradores en el desarrollo de productos, las pruebas en lotes pequeños y la producción recurrente, con sala de muestras, taller y almacén.",
+    "capabilitiesLabel": "Cómo le ayudamos",
+    "capabilitiesHeading": "Desarrollo adaptado a su colección",
+    "processLabel": "Del proyecto a la producción",
+    "processHeading": "Un proceso de producción conectado",
+    "processIntro": "Cuéntenos la silueta, el efecto de plisado, el tejido y la cantidad que busca. Podemos definir la vía de desarrollo adecuada antes de preparar muestras.",
+    "processSteps": [
+      {
+        "heading": "Diseño y patronaje",
+        "body": "Elija una dirección de plisado o desarrolle una combinación a medida y ajuste el patrón de la prenda."
+      },
+      {
+        "heading": "Muestra y prueba",
+        "body": "Compruebe el plisado, el ajuste y la confección en una muestra física antes de confirmar los detalles de producción."
+      },
+      {
+        "heading": "Plisado y confección",
+        "body": "El corte, la estampación cuando corresponda, el plisado a máquina o a mano y la confección llevan el diseño aprobado a producción."
+      },
+      {
+        "heading": "Control y entrega",
+        "body": "Revise la calidad del lote y acuerde con nuestro equipo el envío al destino indicado."
+      }
+    ],
+    "commitmentLabel": "Colaboración",
+    "commitmentHeading": "Su diseño sigue siendo suyo",
+    "commitmentText": "No publicamos los diseños de nuestros clientes en internet. Podemos acordar la confidencialidad, los costes de muestras y las condiciones de producción de su proyecto antes de comenzar.",
+    "contactHeading": "Empecemos con su proyecto",
+    "contactText": "Comparta referencias de estilo, cantidad prevista y destino de entrega. Hablaremos de muestras, producción y condiciones actuales.",
+    "sourceEmail": "starla.ye@starlapleats.com",
+    "whatsapp": "+86 173 2876 7342",
+    "whatsappDigits": "8617328767342"
+  },
+  "labels": {
+    "moq": "Pedido mínimo",
+    "unitPrice": "Precio unitario orientativo",
+    "leadTime": "Plazo de entrega",
+    "days": "días",
+    "category": "Categoría",
+    "viewProduct": "Ver producto",
+    "requestQuote": "Solicitar presupuesto",
+    "noProducts": "Las prendas plisadas publicadas aparecerán aquí. Envíenos el estilo, la cantidad y el destino para iniciar una consulta.",
+    "allProducts": "Todos los productos",
+    "languageSwitch": "Idioma",
+    "menu": "Menú",
+    "closeMenu": "Cerrar menú",
+    "contactAction": "Enviar un correo",
+    "askPrice": "Consultar precio",
+    "noArticles": "Aquí aparecerán las guías publicadas. Contacta con nuestro equipo para hablar del diseño y la producción de prendas plisadas a medida.",
+    "readArticle": "Leer artículo",
+    "nextStep": "¿Estás preparando una colección plisada a medida?",
+    "nextStepBody": "Indíquenos el estilo plisado, la cantidad y el destino. Podemos confirmar las condiciones actuales.",
+    "exploreProducts": "Ver estilos publicados",
+    "productCount": "{count} productos disponibles",
+    "noProductsTitle": "Estamos preparando el catálogo",
+    "latestArticles": "Recursos recientes",
+    "noArticlesTitle": "Próximamente publicaremos más recursos",
+    "productDetails": "Detalles del producto"
+  },
+  "form": {
+    "heading": "Cuéntenos qué necesita",
+    "intro": "Incluya los productos, la cantidad estimada y el destino para que podamos darle una respuesta útil.",
+    "emailPrompt": "¿Prefiere el correo? Escríbanos a",
+    "website": "Sitio web",
+    "name": "Nombre",
+    "email": "Correo de trabajo",
+    "phone": "Teléfono",
+    "whatsapp": "WhatsApp",
+    "inquiryType": "¿Cuál es el motivo de su consulta?",
+    "wholesale": "Proyecto de prendas a medida",
+    "cooperation": "Colaboración continua",
+    "other": "Otra consulta",
+    "message": "Su consulta",
+    "messageHint": "Producto o SKU, cantidad, destino, plazo y preguntas",
+    "submit": "Enviar consulta",
+    "sending": "Enviando…",
+    "success": "Gracias. Hemos recibido su consulta.",
+    "error": "No hemos podido enviar su consulta. Inténtelo de nuevo.",
+    "captchaLabel": "Código de verificación",
+    "captchaHint": "Introduzca los seis dígitos que aparecen en la imagen.",
+    "captchaRefresh": "Otra imagen",
+    "captchaAudio": "Escuchar los dígitos en inglés",
+    "captchaRequired": "Introduzca el código de verificación para enviar su consulta.",
+    "captchaInvalid": "El código es incorrecto o ha caducado. Utilice la nueva imagen.",
+    "captchaUnavailable": "La verificación no está disponible temporalmente. Inténtelo de nuevo.",
+    "directContact": "Contacto directo",
+    "salesHeading": "Hable con una persona",
+    "salesIntro": "Consulte especificaciones, cantidades y plazos de entrega con nuestro equipo comercial.",
+    "address": "Dirección",
+    "languages": "Idiomas",
+    "formLabel": "Formulario de consulta"
+  },
+  "privacySettings": {
+    "open": "Configuración de cookies y privacidad",
+    "title": "Cookies y privacidad",
+    "intro": "Elija si desea cargar vídeos integrados de servicios externos. Su preferencia se guarda en este navegador y puede cambiarla aquí en cualquier momento.",
+    "necessary": "Almacenamiento esencial",
+    "necessaryDescription": "Guarda su preferencia de privacidad para recordar su elección en futuras visitas.",
+    "alwaysOn": "Siempre activo",
+    "externalMedia": "Contenido multimedia externo",
+    "externalMediaDescription": "Permite vídeos integrados, como los de YouTube. Estos proveedores reciben su dirección IP al cargar el contenido y pueden utilizar cookies u otro almacenamiento según sus propias políticas de privacidad.",
+    "note": "Al rechazar el contenido externo, los vídeos integrados no se cargan. Los vídeos alojados en nuestro sitio siguen disponibles. Consulte nuestra",
+    "blocked": "Este vídeo está alojado en un servicio externo. Active el contenido multimedia externo en la configuración de privacidad para cargarlo.",
+    "necessaryOnly": "Solo esenciales",
+    "save": "Guardar preferencias",
+    "close": "Cerrar configuración",
+    "storageError": "Su navegador no pudo guardar esta preferencia. Active el almacenamiento del sitio e inténtelo de nuevo.",
+    "bannerTitle": "Tus preferencias de privacidad",
+    "bannerIntro": "Usamos almacenamiento esencial para que el sitio funcione. El contenido externo opcional, como los vídeos de YouTube, solo se carga con tu permiso. Puedes cambiar tu decisión en cualquier momento.",
+    "accept": "Aceptar",
+    "settings": "Configurar"
+  },
+  "footerContent": {
+    "legalLinks": "Información legal",
+    "privacyPolicy": "Política de privacidad",
+    "termsOfService": "Términos y condiciones",
+    "refundPolicy": "Política de reembolsos y devoluciones",
+    "copyrightNotice": "Aviso de derechos de autor",
+    "legalPending": "Este documento aún no se ha publicado.",
+    "privacyContact": "Si tiene preguntas sobre los datos personales compartidos a través de nuestro sitio web o de consultas mayoristas, contacte con el equipo de Starpleats.",
+    "termsContact": "Contacte con el equipo de Starpleats para confirmar la oferta, los costes de las muestras, el pago, la producción y las condiciones de entrega de su pedido.",
+    "socialLinks": "Sigue a Starpleats",
+    "summary": "Starpleats fabrica prendas plisadas a medida para marcas y diseñadores, con desarrollo de diseños, selección de tejidos, muestras, plisado a máquina y a mano y producción en serie.",
+    "enquire": "Enviar una consulta",
+    "explore": "Explorar",
+    "allProducts": "Todos los productos",
+    "contact": "Hable con nosotros",
+    "contactIntro": "Indíquenos los estilos, las cantidades y el destino que tiene en mente.",
+    "rights": "Todos los derechos reservados.",
+    "backToTop": "Volver arriba"
+  },
+  "homeContent": {
+    "heroLabel": "Starpleats / Prendas plisadas a medida",
+    "browseProducts": "Explorar diseños",
+    "metricsLabel": "Starpleats en cifras",
+    "introLabel": "La colección",
+    "introText": "Desde vestidos plisados fluidos hasta faldas de líneas definidas, la textura y el movimiento dan forma a la colección. Explore la dirección visual y consulte los detalles de los productos publicados en el catálogo.",
+    "collectionsLabel": "Explorar estilos",
+    "collectionsHeading": "Diseños plisados para tu colección",
+    "collectionsIntro": "Descubre vestidos, diseños de prendas, hiyabs y técnicas especializadas de plisado. Elige un punto de partida y desarrolla tejidos, pliegues y acabados para tu marca.",
+    "collectionsKicker": "Desarrollo a medida · OEM y ODM",
+    "viewCategory": "Más información",
+    "viewCatalogue": "Explorar todos los diseños",
+    "dresses": "Vestidos plisados",
+    "skirts": "Faldas plisadas",
+    "textiles": "Textura y caída",
+    "imageNote": "Las fotografías editoriales ilustran estilos y materiales; la colección incluye referencias de prendas.",
+    "sourcingLabel": "Los detalles importan",
+    "sourcingHeading": "Del tejido a la forma final",
+    "sourcingText": "Una buena silueta comienza con el material. Observe la textura, la caída y el acabado, y consulte las especificaciones de cada producto publicado antes de pedirlo.",
+    "learnMore": "Sobre Starpleats",
+    "productHeading": "Descubre nuestros diseños de prendas plisadas",
+    "enquiryLabel": "Desarrollo de prendas a medida",
+    "enquiryHeading": "Desarrollemos tu próxima colección plisada.",
+    "enquiryText": "Comparte un boceto o imagen de referencia, tus ideas de tejidos y las cantidades previstas. Hablemos de diseño, muestras y producción."
+  },
+  "faqContent": {
+    "title": "Preguntas frecuentes",
+    "intro": "Respuestas prácticas para planificar un pedido de prendas plisadas con Starpleats.",
+    "items": [
+      {
+        "question": "¿Dónde puedo consultar la cantidad mínima de un modelo?",
+        "answer": "Abra la página del producto para ver la cantidad mínima indicada. Díganos qué modelo y cantidad necesita para que podamos confirmar las condiciones actuales de su pedido."
+      },
+      {
+        "question": "¿Puede Starpleats desarrollar una prenda plisada a medida?",
+        "answer": "Sí. Comparta la silueta, el efecto de plisado, las referencias de tejido y la cantidad prevista. Podemos hablar del patronaje, las muestras y la vía de producción de su diseño."
+      },
+      {
+        "question": "¿Son definitivos los precios y los plazos de entrega del catálogo?",
+        "answer": "Los precios del catálogo son orientativos. Contáctenos para confirmar los precios, la disponibilidad y la entrega según los productos y el destino de su consulta."
+      },
+      {
+        "question": "¿Qué debo incluir en una consulta mayorista?",
+        "answer": "Incluya un enlace al producto o el SKU, la cantidad estimada, el destino de entrega y la fecha prevista. Añada cualquier pregunta sobre tejido, ajuste o detalles del plisado que sea importante para su colección."
+      },
+      {
+        "question": "¿Puedo revisar una muestra antes de la producción en serie?",
+        "answer": "Podemos hablar de muestras para comprobar el plisado, el ajuste y la confección antes de producir. Pida a nuestro equipo que confirme los costes de las muestras y las condiciones de su proyecto."
+      }
+    ]
+  },
+  "visuals": {
+    "skirtAlt": "Falda plisada en movimiento que muestra los pliegues suaves",
+    "dressesAlt": "Tres modelos con vestidos de pliegues suaves",
+    "textureAlt": "Primer plano de tejido plisado beige cálido",
+    "sewingAlt": "Manos que guían un tejido en una máquina de coser",
+    "studioAlt": "Modelo con vestido plisado en un estudio"
+  },
+  "categoryContent": {
+    "metaDescription": "Descubre diseños de {category} de Starpleats, fabricante de prendas plisadas a medida. Consulta tejidos, muestras y producción personalizada.",
+    "introduction": "Explora {category} como punto de partida para tu colección a medida. Consulta los detalles y define tejidos, plisados y muestras con nuestro equipo.",
+    "collectionLabel": "Diseños de prendas a medida",
+    "productsHeading": "Productos de {category}",
+    "emptyHeading": "Estamos preparando los estilos",
+    "emptyText": "Los productos publicados de {category} aparecerán aquí. Consúltenos el estilo y la cantidad que necesita."
+  },
+  "homeManufacturing": {
+    "featuresLabel": "Desarrollo y producción",
+    "features": [
+      {
+        "heading": "Apoyo OEM y ODM para su colección",
+        "paragraphs": [
+          "Ofrecemos soluciones de prendas plisadas a medida que abarcan todo el proceso: diseño del plisado, patronaje, elaboración de muestras y producción en serie.",
+          "Adapte un plisado básico o combine distintas técnicas para crear diseños exclusivos para su marca. Envíenos su diseño o un modelo de referencia para comenzar su proyecto."
+        ],
+        "link": "Conocer nuestro proceso a medida",
+        "alt": "Zona de corte láser de prendas de Starpleats"
+      },
+      {
+        "heading": "Calidad en cada etapa",
+        "paragraphs": [
+          "Nuestro taller, almacén y sala de muestras respaldan un proceso de producción integrado. Reunimos patronaje, corte, estampación, plisado a máquina y artesanal, y confección de la prenda."
+        ],
+        "checks": [
+          "Reproducción precisa del diseño y pruebas en pequeñas series.",
+          "Revisión y ajustes de la muestra antes de aprobar la producción.",
+          "Controles rigurosos de calidad y apoyo estable a la producción."
+        ],
+        "link": "Conocer nuestro equipo de producción",
+        "alt": "Interior del taller de confección de Starpleats"
+      }
+    ],
+    "processLabel": "De su propuesta a la entrega",
+    "processHeading": "Cómo trabajamos",
+    "processIntro": "Un proceso conectado para prendas plisadas a medida. Consulte nuestra guía de producción y hable con el equipo sobre su proyecto.",
+    "processLink": "Leer la guía de producción",
+    "steps": [
+      {
+        "heading": "Comparta su diseño",
+        "body": "Envíenos un boceto o un modelo de referencia. Nuestro equipo coordina la propuesta inicial y el efecto de plisado que desea conseguir."
+      },
+      {
+        "heading": "Elija el tejido y confirme la oferta",
+        "body": "Hablamos de la selección del tejido y de la cantidad del pedido. Preparamos la oferta de producción y confirmamos los costes de patronaje y muestras."
+      },
+      {
+        "heading": "Desarrollamos el patrón y la muestra",
+        "body": "Convertimos el diseño acordado en un patrón y una muestra física, combinando ajuste, confección y plisado."
+      },
+      {
+        "heading": "Revise y apruebe",
+        "body": "Examine la muestra y comparta sus comentarios. Confirme los ajustes y apruebe la muestra antes de la producción en serie."
+      },
+      {
+        "heading": "Producimos su colección",
+        "body": "La muestra aprobada guía el corte, el plisado y la confección. Realizamos controles de calidad durante la producción."
+      },
+      {
+        "heading": "Organizamos la entrega",
+        "body": "Enviamos a su transitario en China, coordinamos la recogida con su operador logístico o le orientamos sobre el transporte internacional."
+      }
+    ],
+    "servicesLabel": "Nuestros servicios",
+    "servicesHeading": "Servicios a medida",
+    "servicesIntro": "Combine patronaje especializado, selección de tejidos y técnicas de plisado en una colección desarrollada para su marca.",
+    "services": [
+      {
+        "heading": "Diseño y patronaje",
+        "body": "Nuestros patronistas cuentan con 17 años de experiencia en prendas plisadas. Desarrolle un modelo de referencia o combine técnicas de plisado para convertir su diseño en una muestra física.",
+        "alt": "Corte y desarrollo de prendas en Starpleats"
+      },
+      {
+        "heading": "Selección de tejidos y colores",
+        "body": "Explore texturas, caída y colores para su colección plisada. Consulte la selección de tejidos y solicite cartas de color detalladas para su pedido a medida.",
+        "alt": "Ejemplos de tejidos plisados y colores personalizados de Starpleats"
+      },
+      {
+        "heading": "Plisado a máquina y artesanal",
+        "body": "Explore más de 50 tipos y estilos de plisado. Combine técnicas a máquina y artesanales para crear los pliegues y la silueta que necesita su colección.",
+        "alt": "Equipos de producción de plisados de Starpleats"
+      },
+      {
+        "heading": "Estampación y plisados bordados",
+        "body": "Cree estampados a medida e integre el bordado en el proceso de plisado. Adapte motivos florales o diseños geométricos a la identidad de su marca.",
+        "alt": "Plisados bordados a medida de la colección Starpleats"
+      }
+    ],
+    "whyLabel": "Un socio especializado",
+    "whyHeading": "Por qué elegirnos",
+    "whyIntro": "Experiencia en prendas plisadas, producción integrada y un enfoque práctico para desarrollar su colección.",
+    "reasons": [
+      {
+        "heading": "Experiencia especializada en plisados",
+        "body": "Nuestros patronistas conocen las proporciones del plisado, la caída y la confección, y acompañan su diseño desde la propuesta inicial."
+      },
+      {
+        "heading": "Espacio para diseños distintivos",
+        "body": "Más de 50 tipos y estilos de plisado sirven como punto de partida para combinaciones a medida y diseños exclusivos."
+      },
+      {
+        "heading": "Desarrollo flexible de colecciones",
+        "body": "Las muestras y las pruebas en pequeñas series permiten evaluar un modelo antes de un pedido mayor. Algunos plisados elásticos también admiten una gama más amplia de tallas."
+      },
+      {
+        "heading": "Su diseño sigue siendo suyo",
+        "body": "Nunca publicamos los diseños de nuestros clientes. Buscamos construir relaciones duraderas con un apoyo fiable a la producción."
+      }
+    ],
+    "whyLink": "Más sobre Starpleats"
+  },
+  "homeDesign": {
+    "benefits": [
+      "Desarrollo OEM y ODM",
+      "Técnicas de plisado a medida",
+      "De la muestra a producción",
+      "Asistencia para tu proyecto"
+    ],
+    "inquiryHeading": "Tu diseño. Nuestra experiencia en plisados.",
+    "inquiryText": "Desde una imagen de referencia hasta la muestra aprobada, define con nuestro equipo los tejidos, los plisados y la confección antes de la producción en serie."
+  },
+  "homeIdentity": {
+    "label": "Quiénes somos",
+    "heading": "Gran calidad, precios competitivos y un gran servicio.",
+    "description": "Con más de 10 años de experiencia, nos especializamos en prendas plisadas, incluidos vestidos, faldas, pantalones y diseños estampados. Nuestro taller reúne patronaje, corte, estampación, plisado a máquina y artesanal, y confección para acompañar tu colección desde las muestras hasta la producción en serie.",
+    "more": "Conoce más sobre Starpleats",
+    "imageAlt": "Interior del taller de prendas plisadas de Starpleats"
+  }
+}

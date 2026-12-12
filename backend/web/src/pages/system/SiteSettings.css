@@ -1,0 +1,143 @@
+.gallery-editor-strip {
+  display: grid;
+  grid-auto-columns: minmax(300px, 1fr);
+  grid-auto-flow: column;
+  gap: 16px;
+  width: 100%;
+  overflow-x: auto;
+  padding: 2px 2px 12px;
+  scroll-snap-type: x proximity;
+}
+
+.gallery-editor-card {
+  min-width: 300px;
+  max-width: 420px;
+  scroll-snap-align: start;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.gallery-editor-card.is-drag-target {
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgb(22 119 255 / 14%);
+  transform: translateY(-2px);
+}
+
+.gallery-editor-card .ant-card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-editor-card .ant-form-item:last-child {
+  margin-bottom: 0;
+}
+
+.gallery-drag-handle {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: -8px;
+  color: #8c8c8c;
+  border-radius: 6px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.gallery-drag-handle:hover {
+  color: #1677ff;
+  background: #f0f5ff;
+}
+
+.gallery-drag-handle:active {
+  cursor: grabbing;
+}
+
+.gallery-media-preview {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 16px;
+  overflow: hidden;
+  background: #f5f5f5;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+}
+
+.gallery-media-preview video,
+.gallery-media-preview iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+
+.gallery-preview-image.ant-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-preview-image .ant-image-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gallery-media-preview .ant-empty {
+  margin-block: 0;
+}
+
+.gallery-media-preview .ant-empty-image {
+  height: auto;
+  margin-bottom: 8px;
+  color: #bfbfbf;
+  font-size: 42px;
+}
+
+.gallery-add-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  min-height: 220px;
+  color: #595959;
+  font: inherit;
+  background: #fafafa;
+  border: 1px dashed #d9d9d9;
+  border-radius: 8px;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.gallery-add-card .anticon {
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.gallery-add-card:hover:not(:disabled) {
+  color: #1677ff;
+  background: #f0f5ff;
+  border-color: #1677ff;
+}
+
+.gallery-add-card:disabled {
+  color: #bfbfbf;
+  cursor: not-allowed;
+}
+
+@media (max-width: 575px) {
+  .gallery-editor-strip {
+    grid-auto-columns: minmax(270px, 88vw);
+  }
+
+  .gallery-editor-card {
+    min-width: 270px;
+  }
+}

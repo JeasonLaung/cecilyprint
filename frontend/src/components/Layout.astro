@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import '../styles/manufacturer.css';
+import { absolute, route, type Locale, type Page } from '../lib/content';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import PrivacySettings from './PrivacySettings.astro';
+interface Crumb { label:string; url:string }
+interface Props { locale:Locale; page?:Page; title:string; description:string; canonicalPath?:string; alternatePath?:(locale:Locale)=>string; alternateLocales?:Locale[]; schema?:Record<string,unknown>; breadcrumbs?:Crumb[]; noindex?:boolean }
+const {locale,page,title,description,canonicalPath=route(locale,page||'home'),alternatePath=(other:Locale)=>route(other,page||'home'),alternateLocales=['en','es'],schema,breadcrumbs=[],noindex=false}=Astro.props;
+const pageSchema=schema||{'@context':'https://schema.org','@type':'WebPage',name:title,description,url:absolute(canonicalPath)};
+const {['@context']:_context,...entity}=pageSchema;
+const breadcrumbSchema={'@type':'BreadcrumbList',itemListElement:breadcrumbs.map((crumb,index)=>({'@type':'ListItem',position:index+1,name:crumb.label,item:absolute(crumb.url)}))};
+const json=JSON.stringify(breadcrumbs.length?{'@context':'https://schema.org','@graph':[entity,breadcrumbSchema]}:pageSchema).replace(/</g,'\\u003c');
+---
+<!doctype html>
+<html lang={locale}>
+ <head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#645b4d"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-dark.png" media="(prefers-color-scheme: dark)"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <title>{title} | Starpleats</title><meta name="description" content={description}/>
+  {noindex&&<meta name="robots" content="noindex, follow"/>}
+  <link rel="canonical" href={absolute(canonicalPath)}/>
+  {alternateLocales.map(language=><link rel="alternate" hreflang={language} href={absolute(alternatePath(language))}/>)}
+  {alternateLocales.includes('en')&&<link rel="alternate" hreflang="x-default" href={absolute(alternatePath('en'))}/>}
+  <meta property="og:type" content="website"/><meta property="og:title" content={`${title} | Starpleats`}/><meta property="og:description" content={description}/><meta property="og:url" content={absolute(canonicalPath)}/>
+  <meta property="og:site_name" content="STARPLEATS"/>
+  <meta property="og:image" content={absolute('/brand/starpleats-social.png')}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="STARPLEATS"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <script type="application/ld+json" set:html={json}/>
+ </head>
+ <body id="top">
+  <SiteHeader locale={locale} page={page} canonicalPath={canonicalPath} alternatePath={alternatePath} alternateLocales={alternateLocales}/>
+  <main>
+   {breadcrumbs.length>0&&page!=='product'&&page!=='contact'&&<div class="wrap page-breadcrumbs"><Breadcrumbs locale={locale} crumbs={breadcrumbs}/></div>}
+   <slot/>
+  </main>
+  <SiteFooter locale={locale} alternatePath={alternatePath} alternateLocales={alternateLocales}/>
+  <PrivacySettings locale={locale}/>
+ </body>
+</html>

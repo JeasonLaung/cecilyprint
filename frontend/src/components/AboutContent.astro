@@ -1,0 +1,24 @@
+---
+import { copy, route, type Locale } from '../lib/content';
+import { deferExternalFrames } from '../lib/privacy';
+import type { Entry } from '../lib/editorial';
+import type { SiteConfig } from '../lib/catalogue';
+import CompactIntro from './CompactIntro.astro';
+import MediaGallery from './MediaGallery.astro';
+interface Props { locale:Locale; aboutPage:Entry|null; config:SiteConfig; image:string; imageAlt:string }
+const {locale,aboutPage,config:siteConfig,image,imageAlt}=Astro.props;
+const t=copy[locale];
+const data=t.pages.about;
+---
+{aboutPage?<header class="about-page-header">
+   <h1>{aboutPage.title}</h1>
+   <img src={image} alt={imageAlt} fetchpriority="high"/>
+  </header>:<CompactIntro title={data.heading} description={data.intro} image={image} imageAlt={imageAlt}/>}
+{aboutPage
+    ? <article class="article-body about-source-content" set:html={deferExternalFrames(aboutPage.body)}/>
+    : <div class="article-body about-source-content">
+      <section aria-labelledby="about-identity"><span class="eyebrow">{t.aboutContent.identityLabel}</span><h2 id="about-identity">{t.aboutContent.identityHeading}</h2><p>{t.aboutContent.identityText}</p></section>
+      <section aria-labelledby="about-process"><span class="eyebrow">{t.aboutContent.processLabel}</span><h2 id="about-process">{t.aboutContent.processHeading}</h2><p>{t.aboutContent.processIntro}</p><ol>{t.aboutContent.processSteps.map(step=><li><h3>{step.heading}</h3><p>{step.body}</p></li>)}</ol></section>
+     </div>}
+   <MediaGallery locale={locale} config={siteConfig} imagesOnly/>
+   {!aboutPage&&<section class="about-contact" aria-labelledby="about-contact-heading"><div><span class="eyebrow">04 / {t.aboutContent.commitmentLabel}</span><h2>{t.aboutContent.commitmentHeading}</h2><p>{t.aboutContent.commitmentText}</p></div><div><h2 id="about-contact-heading">{t.aboutContent.contactHeading}</h2><p>{t.aboutContent.contactText}</p><a class="button" href={route(locale,'contact')}>{t.labels.contactAction} <span aria-hidden="true">↗</span></a><div class="about-contact-links"><a href={`mailto:${t.aboutContent.sourceEmail}`}>{t.aboutContent.sourceEmail}</a><a href={`https://wa.me/${t.aboutContent.whatsappDigits}`}>WhatsApp {t.aboutContent.whatsapp}</a></div></div></section>}

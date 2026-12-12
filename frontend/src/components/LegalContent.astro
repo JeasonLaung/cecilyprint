@@ -1,0 +1,24 @@
+---
+import { copy, route, type Locale } from '../lib/content';
+import { deferExternalFrames } from '../lib/privacy';
+import type { LegalEntry } from '../lib/legal';
+interface Props { locale:Locale; entry?:LegalEntry; title:string; description:string }
+const {locale,entry,title,description}=Astro.props;
+const t=copy[locale];
+---
+<article class="wrap legal-page">
+  <h1>{entry?.title || title}</h1>
+  {entry ? <div class="article-body" set:html={deferExternalFrames(entry.body)}/> : <div class="legal-pending"><p>{t.footerContent.legalPending}</p><p>{description}</p><a class="button" href={route(locale, 'contact')}>{t.navigation.contact} <span aria-hidden="true">↗</span></a></div>}
+ </article>
+<style>
+ .legal-page { max-width: 900px; padding-block: 22px 80px; }
+ .legal-page h1 { font-size: clamp(2.2rem, 4vw, 3.5rem); }
+ .legal-page :global(.article-body) { max-width: 75ch; overflow-wrap: anywhere; }
+ .legal-page :global(.article-body h2) { font-size: clamp(1.4rem, 2.2vw, 1.8rem); margin-block: 36px 14px; }
+ .legal-page :global(.article-body p), .legal-page :global(.article-body li) { line-height: 1.8; }
+ .legal-page :global(.article-body ul) { padding-left: 24px; }
+ .legal-page :global(.article-body li + li) { margin-top: 10px; }
+ .legal-page :global(.article-body a) { text-decoration: underline; text-underline-offset: 3px; }
+ .legal-pending { max-width: 65ch; color: var(--muted); }
+ .legal-pending .button { margin-top: 20px; }
+</style>

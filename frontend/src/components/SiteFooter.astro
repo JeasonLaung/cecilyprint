@@ -1,0 +1,31 @@
+---
+import { copy, route, type Locale } from '../lib/content';
+import Icon from './Icon.astro';
+import { getDefaultSalesperson, getFooterCategories, getSiteConfig, name } from '../lib/catalogue';
+import { getPagePaths, pagePath } from '../lib/pagePaths';
+import { legalPath } from '../lib/legal';
+import TikTokIcon from '../assets/social/tiktok.svg';
+import FacebookIcon from '../assets/social/facebook.svg';
+import YouTubeIcon from '../assets/social/youtube.svg';
+import LinkedInIcon from '../assets/social/linkedin.svg';
+interface Props { locale:Locale; alternatePath:(locale:Locale)=>string; alternateLocales:Locale[] }
+const {locale,alternatePath,alternateLocales}=Astro.props;
+const t=copy[locale];
+const footerIntro=t.footerContent.summary;
+const footerCategories=await getFooterCategories();
+const defaultSalesperson=await getDefaultSalesperson();
+const siteConfig=await getSiteConfig();
+const socialPlatforms=[{key:'tiktok',label:'TikTok',icon:TikTokIcon},{key:'facebook',label:'Facebook',icon:FacebookIcon},{key:'youtube',label:'YouTube',icon:YouTubeIcon},{key:'linkedin',label:'LinkedIn',icon:LinkedInIcon}] as const;
+const socialLinks=socialPlatforms.map(platform=>({...platform,url:siteConfig.social_links[platform.key]})).filter(platform=>platform.url);
+await getPagePaths();
+---
+  <footer class="site-footer">
+   <div class="wrap footer-main">
+    <div class="footer-brand"><a class="footer-logo" href={route(locale,'home')}><img src="/brand/starpleats-horizontal-light.png" width="1156" height="208" alt="STARPLEATS" loading="lazy" decoding="async"/></a><p>{footerIntro}</p>{socialLinks.length>0&&<nav class="footer-social" aria-label={t.footerContent.socialLinks}>{socialLinks.map(platform=>{const Icon=platform.icon;return <a href={platform.url} target="_blank" rel="noopener noreferrer" aria-label={platform.label} title={platform.label}><Icon width={22} height={22} aria-hidden="true" focusable="false"/></a>})}</nav>}</div>
+    <nav class="footer-nav" aria-label={t.footerContent.explore}><h2>{t.footerContent.explore}</h2><a href={route(locale,'about')}>{t.navigation.about}</a><a href={route(locale,'blog')}>{t.navigation.blog}</a><a href={route(locale,'knowledge')}>{t.navigation.knowledge}</a></nav>
+    <nav class="footer-nav footer-products" aria-label={t.navigation.product}><h2>{t.navigation.product}</h2><a href={route(locale,'product')}>{t.footerContent.allProducts}</a>{footerCategories.map(category=><a href={pagePath('category',category.id,locale,category.slug)}>{name(category,locale)}</a>)}</nav>
+    <div class="footer-contact"><h2>{t.footerContent.contact}</h2><p>{t.footerContent.contactIntro}</p>{defaultSalesperson?<><strong class="footer-salesperson-name">{defaultSalesperson.name}{defaultSalesperson.position&&<span> · {defaultSalesperson.position}</span>}</strong>{defaultSalesperson.email&&<a href={`mailto:${defaultSalesperson.email}`}>{defaultSalesperson.email}</a>}{defaultSalesperson.phone&&<a href={`tel:${defaultSalesperson.phone}`}>{defaultSalesperson.phone}</a>}{defaultSalesperson.whatsapp&&<a href={`https://wa.me/${defaultSalesperson.whatsapp.replace(/\D/g,'')}`}>WhatsApp: {defaultSalesperson.whatsapp}</a>}</>:<a href={`mailto:${t.contactEmail}`}>{t.contactEmail}</a>}<a href={route(locale,'contact')}>{t.navigation.contact} <Icon name="arrow-right"/></a></div>
+    <nav class="footer-languages" aria-label={t.labels.languageSwitch}>{alternateLocales.map((language,index)=><><a href={alternatePath(language)} lang={language} aria-current={locale===language?'page':undefined}>{copy[language].language}</a>{index<alternateLocales.length-1&&<span aria-hidden="true">|</span>}</>)}</nav>
+   </div>
+   <div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Starpleats. {t.footerContent.rights}</span><nav class="footer-legal" aria-label={t.footerContent.legalLinks}><a href={legalPath(locale,'privacy-policy')}>{t.footerContent.privacyPolicy}</a><a href={legalPath(locale,'terms-and-conditions')}>{t.footerContent.termsOfService}</a><button type="button" data-privacy-open aria-haspopup="dialog">{t.privacySettings.open}</button></nav></div>
+  </footer>

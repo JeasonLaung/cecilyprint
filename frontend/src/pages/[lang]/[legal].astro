@@ -1,0 +1,23 @@
+---
+import Layout from '../../components/Layout.astro';
+import LegalContent from '../../components/LegalContent.astro';
+import { absolute, copy, locales, route, type Locale } from '../../lib/content';
+import { getLegalPages, legalPath, legalSlugs, type LegalSlug } from '../../lib/legal';
+export function getStaticPaths() {
+ return locales.flatMap(locale => legalSlugs.map(slug => ({ params: { lang: locale, legal: slug }, props: { locale, slug } })));
+}
+const { locale, slug } = Astro.props as { locale: Locale; slug: LegalSlug };
+const t = copy[locale];
+const pages = await getLegalPages(locale);
+const entry = pages.find(page => page.slug === slug);
+const labels = { 'privacy-policy': t.footerContent.privacyPolicy, 'refund-and-returns-policy': t.footerContent.refundPolicy, 'terms-and-conditions': t.footerContent.termsOfService, 'copyright-notice': t.footerContent.copyrightNotice };
+const title = (entry?.seo_title || entry?.title || labels[slug]).replace(/\s*\|\s*Starpleats\s*$/i, '');
+const description = entry?.seo_description || entry?.excerpt || (slug === 'privacy-policy' ? t.footerContent.privacyContact : t.footerContent.termsContact);
+const publishedLocales = (await Promise.all(locales.map(async language => (await getLegalPages(language)).some(page => page.slug === slug) ? language : null))).filter((language): language is Locale => language !== null);
+const alternateLocales = entry ? publishedLocales : locales.filter(language => !publishedLocales.includes(language));
+const breadcrumbs = [{ label: t.navigation.home, url: route(locale, 'home') }, { label: entry?.title || title, url: legalPath(locale, slug) }];
+const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: absolute(legalPath(locale, slug)), inLanguage: locale };
+---
+<Layout locale={locale} title={title} description={description} canonicalPath={legalPath(locale, slug)} alternatePath={language => legalPath(language, slug)} alternateLocales={alternateLocales} schema={schema} breadcrumbs={breadcrumbs} noindex={!entry}>
+ <LegalContent locale={locale} entry={entry} title={title} description={description}/>
+</Layout>

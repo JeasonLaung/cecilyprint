@@ -1,0 +1,78 @@
+---
+import { safeJsonForHtml } from '../lib/safeJson'
+
+export interface FAQItem {
+  question: string
+  answer: string
+  points?: readonly string[]
+}
+
+interface Props {
+  items: readonly FAQItem[]
+  title: string
+  intro?: string
+  compact?: boolean
+  id?: string
+}
+
+const { items, title, intro, compact = false, id = 'faq' } = Astro.props
+const visibleItems = items.filter((item) => item.question.trim() && (item.answer.trim() || item.points?.some((point) => point.trim())))
+const titleId = `${id}-title`
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: visibleItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: [item.answer, ...(item.points ?? [])].filter(Boolean).join(' '),
+    },
+  })),
+}
+---
+
+{visibleItems.length > 0 && (
+  <section class:list={['faq-section', { 'faq-section--compact': compact }]} aria-labelledby={titleId}>
+    <h2 id={titleId} class="faq-title">{title}</h2>
+    {intro && <p class="faq-intro">{intro}</p>}
+    <div class="faq-list">
+      {visibleItems.map((item) => (
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>{item.question}</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </summary>
+          <div class="faq-answer">
+            {item.answer && <p>{item.answer}</p>}
+            {item.points && item.points.length > 0 && <ul>{item.points.map((point) => <li>{point}</li>)}</ul>}
+          </div>
+        </details>
+      ))}
+    </div>
+    <script type="application/ld+json" set:html={safeJsonForHtml(jsonLd)} />
+  </section>
+)}
+
+<style>
+  .faq-section { width: 100%; max-width: 920px; margin-inline: auto; }
+  .faq-title { margin: 0 0 32px; color: var(--ink); font-family: var(--display); font-size: clamp(1.9rem, 3.2vw, 2.75rem); line-height: 1.12; letter-spacing: -.02em; }
+  .faq-intro { max-width: 680px; margin: -18px 0 28px; color: var(--muted); line-height: 1.7; }
+  .faq-list { border-top: 1px solid var(--line); }
+  .faq-item { border-bottom: 1px solid var(--line); }
+  .faq-summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; color: var(--ink); cursor: pointer; font-weight: 700; list-style: none; }
+  .faq-summary::-webkit-details-marker { display: none; }
+  .faq-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .faq-icon { flex: none; color: var(--accent); transition: transform .2s ease; }
+  .faq-item[open] .faq-icon { transform: rotate(45deg); }
+  .faq-answer { max-width: 760px; margin: -4px 0 22px; color: var(--muted); line-height: 1.7; }
+  .faq-answer p { margin: 0; }
+  .faq-answer ul { margin: 1em 0 0; padding-inline-start: 1.4em; }
+  .faq-answer li + li { margin-top: 6px; }
+  .faq-section--compact { max-width: 840px; }
+  .faq-section--compact .faq-title { margin-bottom: 24px; font-size: clamp(1.65rem, 2.6vw, 2.2rem); }
+  .faq-section--compact .faq-intro { max-width: none; margin: -12px 0 20px; font-size: .925rem; }
+  .faq-section--compact .faq-summary { padding: 17px 0; font-size: .95rem; }
+  .faq-section--compact .faq-answer { margin-bottom: 17px; font-size: .875rem; }
+  @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
+</style>

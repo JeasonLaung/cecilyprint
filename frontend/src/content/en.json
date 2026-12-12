@@ -1,0 +1,405 @@
+{
+  "locale": "en",
+  "language": "English",
+  "gallery": {
+    "label": "Inside Starpleats",
+    "heading": "A closer look at our pleats",
+    "intro": "Explore our product details, pleated textures and behind-the-scenes moments in photos and video.",
+    "images": "Image gallery",
+    "videos": "Video gallery",
+    "image": "Starpleats photo",
+    "video": "Starpleats video",
+    "openImage": "Open full image",
+    "previous": "Previous gallery items",
+    "next": "Next gallery items"
+  },
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "product": "Products",
+    "blog": "Blog",
+    "contact": "Contact us",
+    "knowledge": "Knowledge"
+  },
+  "footer": "Custom pleated garment development and manufacturing",
+  "contactEmail": "sales@starpleats.com",
+  "pages": {
+    "home": {
+      "title": "Custom Pleated Garments Manufacturer",
+      "description": "Starpleats is a custom pleated garments manufacturer for fashion brands and designers. Explore OEM & ODM development, fabric selection, sampling and bulk production.",
+      "heading": "Custom Pleated Garments Manufacturer",
+      "intro": "Bring your collection to life with custom pleating, fabric selection and garment development. OEM & ODM support, from your first design brief to sampling and bulk production.",
+      "sections": []
+    },
+    "about": {
+      "title": "About our pleated garment manufacturing",
+      "description": "Meet the team behind Starpleats and explore our pleated garment development, pattern making, sampling, machine and hand pleating, and bulk production process.",
+      "heading": "Pleated garments, from idea to production",
+      "intro": "Oucuisheng Trading (ShenZhen) Co., Ltd. develops customized pleated garments for brands, designers and wholesalers. From pleat design and pattern making to sampling and bulk production, our team works through each stage with you.",
+      "sections": [
+        {
+          "heading": "Develop a flexible fit",
+          "body": "Stretch in selected pleated fabrics can let one style cover a wider size range. We can test the fit through sampling before you commit to multiple sizes or a larger order."
+        },
+        {
+          "heading": "Create a distinctive pleat",
+          "body": "Explore more than 50 pleat types and styles, adapt an existing pattern, or combine techniques to develop a design for your collection."
+        },
+        {
+          "heading": "Make it from sample to order",
+          "body": "Pattern making, cutting, printing, machine and hand pleating, and garment assembly are brought together with sampling and bulk quality checks."
+        }
+      ]
+    },
+    "product": {
+      "title": "Custom Pleated Garments & Design Collection",
+      "description": "Explore Starpleats pleated garment designs and pleating techniques. Find inspiration for custom development and discuss fabrics, sampling and production with our team.",
+      "heading": "Custom pleated garment collection",
+      "intro": "Explore garment designs and pleating techniques for your next collection. Share a reference style to discuss materials, custom details and sampling.",
+      "sections": []
+    },
+    "blog": {
+      "title": "Pleated Garment Design & Manufacturing Insights",
+      "description": "Read Starpleats insights on custom pleated garment design, fabric selection, pleating techniques, sampling and manufacturing.",
+      "heading": "Stories behind the styles",
+      "intro": "Ideas and practical notes on pleated garments, materials and buying for a collection.",
+      "sections": []
+    },
+    "contact": {
+      "title": "Contact Your Custom Pleated Garments Manufacturer",
+      "description": "Start a custom pleated garment project with Starpleats. Share your designs, reference images, fabrics and quantities to discuss sampling and production.",
+      "heading": "Let’s talk about your collection",
+      "intro": "Share your design brief, reference images and quantities. Our team will help you plan fabric selection, sampling and production.",
+      "sections": []
+    },
+    "knowledge": {
+      "title": "Custom Pleated Garment Manufacturing Guide",
+      "description": "Explore guides to pleating techniques, garment specifications, sampling and planning custom pleated garment production.",
+      "heading": "A guide to buying pleated clothing",
+      "intro": "Practical guidance on pleating, garment details, sampling and preparing your custom manufacturing brief.",
+      "sections": []
+    }
+  },
+  "aboutContent": {
+    "heroImageAlt": "Pleated fabric and garment designs",
+    "identityLabel": "Our work",
+    "identityHeading": "A specialist in pleated apparel",
+    "identityText": "Our pattern makers bring 17 years of experience in pleated apparel. We work with brands and buyers on product development, small-batch testing and repeat production, with a sample room, workshop and warehouse supporting the process.",
+    "capabilitiesLabel": "What we help you solve",
+    "capabilitiesHeading": "Development that fits your collection",
+    "processLabel": "From brief to bulk",
+    "processHeading": "One connected production process",
+    "processIntro": "Tell us the silhouette, pleat effect, fabric and quantity you have in mind. We can discuss the appropriate development route before sampling.",
+    "processSteps": [
+      {
+        "heading": "Design and pattern",
+        "body": "Choose a pleat direction or develop a custom combination, then refine the garment pattern."
+      },
+      {
+        "heading": "Sample and test",
+        "body": "Check the pleat, fit and construction in a physical sample before confirming production details."
+      },
+      {
+        "heading": "Pleat and assemble",
+        "body": "Cutting, printing where required, machine or hand pleating, and assembly bring the approved design into production."
+      },
+      {
+        "heading": "Check and deliver",
+        "body": "Review bulk quality and discuss shipping arrangements for your destination with our team."
+      }
+    ],
+    "commitmentLabel": "Working together",
+    "commitmentHeading": "Your design stays yours",
+    "commitmentText": "We do not publish client designs online. We can discuss confidentiality, sample fees and production terms for your specific project before work begins.",
+    "contactHeading": "Start with your design brief",
+    "contactText": "Share your style references, target quantity and delivery destination. We will discuss sampling, production and current terms with you.",
+    "sourceEmail": "starla.ye@starlapleats.com",
+    "whatsapp": "+86 173 2876 7342",
+    "whatsappDigits": "8617328767342"
+  },
+  "labels": {
+    "moq": "Minimum order",
+    "unitPrice": "Indicative unit price",
+    "leadTime": "Lead time",
+    "days": "days",
+    "category": "Category",
+    "viewProduct": "View product",
+    "requestQuote": "Request a quote",
+    "noProducts": "Published pleated garments will appear here. Send us your style, quantity and destination to start an enquiry.",
+    "allProducts": "All products",
+    "languageSwitch": "Language",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "contactAction": "Email our team",
+    "askPrice": "Ask for price",
+    "noArticles": "Published guides will appear here. Contact our team to discuss custom pleated garment design and production.",
+    "readArticle": "Read article",
+    "nextStep": "Planning a custom pleated collection?",
+    "nextStepBody": "Tell us which pleated style interests you, your quantity and destination. We can confirm current terms.",
+    "exploreProducts": "Browse published styles",
+    "productCount": "{count} products available",
+    "noProductsTitle": "Our catalogue is being prepared",
+    "latestArticles": "Latest resources",
+    "noArticlesTitle": "More resources are coming",
+    "productDetails": "Product details"
+  },
+  "form": {
+    "heading": "Tell us about your request",
+    "intro": "Include the products, estimated quantity and destination so we can prepare a useful reply.",
+    "emailPrompt": "Prefer email? Write to",
+    "website": "Website",
+    "name": "Your name",
+    "email": "Work email",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "inquiryType": "What is your enquiry about?",
+    "wholesale": "Custom garment project",
+    "cooperation": "Ongoing cooperation",
+    "other": "Other question",
+    "message": "Your enquiry",
+    "messageHint": "Product or SKU, quantity, destination, timing and any questions",
+    "submit": "Send enquiry",
+    "sending": "Sending…",
+    "success": "Thank you. Your enquiry has been received.",
+    "error": "We could not send your enquiry. Please try again.",
+    "captchaLabel": "Verification code",
+    "captchaHint": "Enter the six digits shown in the image.",
+    "captchaRefresh": "New image",
+    "captchaAudio": "Listen to the digits in English",
+    "captchaRequired": "Enter the verification code to send your enquiry.",
+    "captchaInvalid": "The code is incorrect or has expired. Please use the new image.",
+    "captchaUnavailable": "Verification is temporarily unavailable. Please try again.",
+    "directContact": "Direct contact",
+    "salesHeading": "A person to speak to",
+    "salesIntro": "Discuss specifications, quantities and delivery plans with our sales team.",
+    "address": "Address",
+    "languages": "Languages",
+    "formLabel": "Enquiry form"
+  },
+  "privacySettings": {
+    "open": "Cookie & Privacy Settings",
+    "title": "Cookie & privacy settings",
+    "intro": "Choose whether to load embedded videos from external services. Your preference is saved on this browser and can be changed here at any time.",
+    "necessary": "Essential storage",
+    "necessaryDescription": "Stores your privacy preference so we can remember your choice on future visits.",
+    "alwaysOn": "Always on",
+    "externalMedia": "External media",
+    "externalMediaDescription": "Allow embedded videos such as YouTube. These providers receive your IP address when content loads and may use cookies or other storage under their own privacy policies.",
+    "note": "Declining external media keeps embedded videos unloaded. Locally hosted videos remain available. Read more in our",
+    "blocked": "This video is hosted by an external service. Enable external media in your privacy settings to load it.",
+    "necessaryOnly": "Essential only",
+    "save": "Save preferences",
+    "close": "Close settings",
+    "storageError": "Your browser could not save this preference. Please enable site storage and try again.",
+    "bannerTitle": "Your privacy preferences",
+    "bannerIntro": "We use essential storage to keep this website working. Optional external media, such as YouTube videos, loads only with your permission. You can change your choice at any time.",
+    "accept": "Accept",
+    "settings": "Settings"
+  },
+  "footerContent": {
+    "legalLinks": "Legal information",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms and Conditions",
+    "refundPolicy": "Refund and Returns Policy",
+    "copyrightNotice": "Copyright Notice",
+    "legalPending": "This document has not yet been published.",
+    "privacyContact": "For questions about personal data shared through our website or wholesale enquiries, contact the Starpleats team.",
+    "termsContact": "Contact the Starpleats team to confirm the quotation, sample fees, payment, production and delivery terms for your specific order.",
+    "socialLinks": "Follow Starpleats",
+    "summary": "Starpleats is a custom pleated garments manufacturer for fashion brands and designers, supporting design development, fabric selection, sampling, machine and hand pleating, and bulk production.",
+    "enquire": "Start an enquiry",
+    "explore": "Explore",
+    "allProducts": "All products",
+    "contact": "Get in touch",
+    "contactIntro": "Share the styles, quantities and destination you have in mind.",
+    "rights": "All rights reserved.",
+    "backToTop": "Back to top"
+  },
+  "homeContent": {
+    "heroLabel": "Starpleats / Custom Pleated Apparel",
+    "browseProducts": "Explore our designs",
+    "metricsLabel": "Starpleats in numbers",
+    "introLabel": "The collection",
+    "introText": "From fluid pleated dresses to crisp skirt silhouettes, texture and movement shape the collection. Explore the visual direction, then review published product details in the catalogue.",
+    "collectionsLabel": "Explore by style",
+    "collectionsHeading": "Pleated designs for your collection",
+    "collectionsIntro": "Explore pleated dresses, garment designs, hijabs and specialist pleating techniques. Choose a starting point, then develop fabrics, folds and finishes for your brand.",
+    "collectionsKicker": "Custom development · OEM & ODM",
+    "viewCategory": "Read more",
+    "viewCatalogue": "Explore all designs",
+    "dresses": "Pleated dresses",
+    "skirts": "Pleated skirts",
+    "textiles": "Texture & drape",
+    "imageNote": "Editorial photography illustrates styles and materials; garment references are available in the collection.",
+    "sourcingLabel": "Details matter",
+    "sourcingHeading": "From fabric to finished form",
+    "sourcingText": "A compelling silhouette starts with the material. Look closely at texture, drape and finish, then use each published product page to check the specifications relevant to your order.",
+    "learnMore": "About Starpleats",
+    "productHeading": "Explore our pleated garment designs",
+    "enquiryLabel": "Custom garment development",
+    "enquiryHeading": "Let’s develop your next pleated collection.",
+    "enquiryText": "Share a sketch or reference image, your fabric ideas and planned quantities. Talk with our team about design development, sampling and production."
+  },
+  "faqContent": {
+    "title": "Frequently asked questions",
+    "intro": "Practical answers for planning a pleated garment order with Starpleats.",
+    "items": [
+      {
+        "question": "How do I find the minimum order quantity for a style?",
+        "answer": "Open the product page to see its listed minimum order quantity. Tell us the style and quantity you need so we can confirm the current terms for your order."
+      },
+      {
+        "question": "Can Starpleats develop a custom pleated garment?",
+        "answer": "Yes. Share your silhouette, pleat effect, fabric references and target quantity. We can discuss pattern making, sampling and the production route for your design."
+      },
+      {
+        "question": "Are catalogue prices and delivery dates final?",
+        "answer": "Catalogue prices are indicative. Contact us to confirm current pricing, availability and delivery for the products and destination in your enquiry."
+      },
+      {
+        "question": "What should I include in a wholesale enquiry?",
+        "answer": "Include a product link or SKU, estimated quantity, delivery destination and target timing. Add any questions about fabric, fit or pleat details that matter to your collection."
+      },
+      {
+        "question": "Can I review a sample before bulk production?",
+        "answer": "We can discuss sampling to check the pleat, fit and construction before production. Ask our team to confirm sample fees and the terms for your project."
+      }
+    ]
+  },
+  "visuals": {
+    "skirtAlt": "Pleated skirt in motion, showing the garment’s soft folds",
+    "dressesAlt": "Three models wearing softly pleated dresses",
+    "textureAlt": "Close view of warm beige pleated fabric",
+    "sewingAlt": "Hands guiding fabric at a sewing machine",
+    "studioAlt": "Model wearing a pleated dress in a studio"
+  },
+  "categoryContent": {
+    "metaDescription": "Explore {category} designs from Starpleats, a custom pleated garments manufacturer. Discuss fabric selection, sampling and custom production.",
+    "introduction": "Explore {category} as a starting point for your custom collection. Review the garment details and discuss fabrics, pleating and sampling with our team.",
+    "collectionLabel": "Custom garment designs",
+    "productsHeading": "{category} products",
+    "emptyHeading": "Styles are being prepared",
+    "emptyText": "Published {category} products will appear here. Contact us with the style and quantity you need."
+  },
+  "homeManufacturing": {
+    "featuresLabel": "Development & production",
+    "features": [
+      {
+        "heading": "OEM & ODM support for your collection",
+        "paragraphs": [
+          "We focus on providing customized pleated product solutions, covering full-process services from pleat design, pattern making, and sampling to bulk production.",
+          "Customize styles based on basic pleats or mix different pleat types to create unique, exclusive designs for your brand. Send us your design or reference style to start your custom pleated clothing project."
+        ],
+        "link": "Explore our custom process",
+        "alt": "Starpleats garment laser cutting area"
+      },
+      {
+        "heading": "Quality through every stage",
+        "paragraphs": [
+          "Our workshop, warehouse and sample room support an integrated production process. We bring together pattern making, cutting, printing, machine and handmade pleating, and finished garment assembly."
+        ],
+        "checks": [
+          "Precise design reproduction and small-batch testing.",
+          "Sample feedback and adjustments before bulk approval.",
+          "Strict bulk quality control and stable production support."
+        ],
+        "link": "Meet our manufacturing team",
+        "alt": "Inside the Starpleats garment workshop"
+      }
+    ],
+    "processLabel": "From your brief to delivery",
+    "processHeading": "How it works",
+    "processIntro": "One connected process for custom pleated clothing. Review our production guide, then discuss the details of your project with our team.",
+    "processLink": "Read the production guide",
+    "steps": [
+      {
+        "heading": "Share your design",
+        "body": "Send a design sketch or reference style. Our team coordinates the initial brief and the pleat effect you want to achieve."
+      },
+      {
+        "heading": "Select fabric & confirm a quote",
+        "body": "Discuss fabric selection and your order quantity. We prepare the bulk quotation and confirm pattern making and sampling fees."
+      },
+      {
+        "heading": "Develop the pattern & sample",
+        "body": "We translate the agreed design into a garment pattern and physical sample, bringing together fit, construction and pleating."
+      },
+      {
+        "heading": "Review & approve",
+        "body": "Inspect the sample and share your feedback. Confirm any adjustments and approve the sample before bulk production."
+      },
+      {
+        "heading": "Produce your collection",
+        "body": "The approved sample guides cutting, pleating and assembly. Our team carries out bulk quality checks throughout production."
+      },
+      {
+        "heading": "Arrange delivery",
+        "body": "Ship to your forwarder in China, arrange collection through your logistics account, or ask us about international shipping."
+      }
+    ],
+    "servicesLabel": "Our services",
+    "servicesHeading": "Customized services",
+    "servicesIntro": "Bring together specialist pattern making, fabric selection and pleating techniques in a collection developed for your brand.",
+    "services": [
+      {
+        "heading": "Design & pattern making",
+        "body": "Our pattern makers bring 17 years of experience in pleated apparel. Develop an existing reference or combine pleat techniques to translate your design into a physical sample.",
+        "alt": "Garment cutting and development at Starpleats"
+      },
+      {
+        "heading": "Fabric & color selection",
+        "body": "Explore texture, drape and color options for your pleated collection. Discuss fabric selection and request detailed color swatches for your custom order.",
+        "alt": "Starpleats custom pleated fabric and color examples"
+      },
+      {
+        "heading": "Machine & handmade pleating",
+        "body": "Explore more than 50 pleat types and styles. Combine machine pleating and handmade techniques to create the folds and silhouette your collection needs.",
+        "alt": "Starpleats pleating production equipment"
+      },
+      {
+        "heading": "Printing & embroidered pleats",
+        "body": "Create custom patterns and integrate embroidery into the pleating process. From floral motifs to geometric designs, adapt the finish to your brand’s aesthetic.",
+        "alt": "Custom embroidered pleats from the Starpleats collection"
+      }
+    ],
+    "whyLabel": "A specialist partner",
+    "whyHeading": "Why choose us",
+    "whyIntro": "Pleated garment expertise, connected production and a practical approach to developing your collection.",
+    "reasons": [
+      {
+        "heading": "Specialist pleating expertise",
+        "body": "Our experienced pattern makers understand pleating ratios, drape and garment construction, supporting your design from the first brief."
+      },
+      {
+        "heading": "Room for distinctive design",
+        "body": "More than 50 pleat types and styles give you a starting point for custom combinations and exclusive designs."
+      },
+      {
+        "heading": "Flexible collection development",
+        "body": "Sampling and small-batch testing help you assess a style before a larger order. Selected stretch pleats can also support a wider size range."
+      },
+      {
+        "heading": "Your design stays yours",
+        "body": "We never post clients’ designs online. Our aim is to build long-term partnerships with reliable production support."
+      }
+    ],
+    "whyLink": "More about Starpleats"
+  },
+  "homeDesign": {
+    "benefits": [
+      "OEM & ODM development",
+      "Custom pleating techniques",
+      "Sampling to production",
+      "Dedicated project support"
+    ],
+    "inquiryHeading": "Your design. Our pleating expertise.",
+    "inquiryText": "From a reference image to an approved sample, work with our team on fabrics, pleat effects and garment construction before bulk production."
+  },
+  "homeIdentity": {
+    "label": "Who we are",
+    "heading": "Great quality, great prices, great service.",
+    "description": "With over 10 years of experience, we specialize in pleated garments, including dresses, skirts, trousers and printed styles. Our workshop brings together pattern making, cutting, printing, machine and handmade pleating, and finished garment assembly to support your collection from sampling to bulk production.",
+    "more": "Learn more about Starpleats",
+    "imageAlt": "Inside the Starpleats pleated garment workshop"
+  }
+}

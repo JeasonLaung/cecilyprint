@@ -1,0 +1,12 @@
+---
+import { copy, route } from '../lib/content';
+import { deferExternalFrames } from '../lib/privacy';
+import type { Entry } from '../lib/editorial';
+interface Props { entry:Entry }
+const {entry}=Astro.props;
+const locale=entry.locale;
+const t=copy[locale];
+---
+<div class="article-meta">{entry.author&&<span>{entry.author}</span>}{entry.published_at&&<time datetime={entry.published_at}>{new Intl.DateTimeFormat(locale==='es'?'es-ES':'en-GB',{dateStyle:'long'}).format(new Date(entry.published_at))}</time>}</div>
+  <div class="article-body" set:html={deferExternalFrames(entry.body)}/>
+  <aside class="article-cta"><h2>{t.labels.nextStep}</h2><p>{t.labels.nextStepBody}</p><a class="button" href={route(locale,'contact')}>{t.labels.requestQuote}</a></aside>

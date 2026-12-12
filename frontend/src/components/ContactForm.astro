@@ -1,0 +1,194 @@
+---
+import Icon from './Icon.astro';
+import { copy, type Locale } from '../lib/content';
+import { getDefaultSalesperson, imageURL } from '../lib/catalogue';
+const { locale } = Astro.props as { locale: Locale };
+const t = copy[locale];
+const salesperson = await getDefaultSalesperson();
+---
+<section class="contact-panel" aria-labelledby="inquiry-heading">
+ <aside class="contact-aside simple-contact"><span class="eyebrow">Starpleats</span><h1>{locale==='es'?'Hablemos de tu colección':'Let’s talk about your collection'}</h1><p>{t.form.salesIntro}</p>
+ {salesperson&&<div class="contact-person">{salesperson.avatar&&<img src={imageURL(salesperson.avatar)} alt="" width="56" height="56"/>}<div><strong>{salesperson.name}</strong><span>{salesperson.position}</span></div></div>}
+ <div class="simple-contact-links"><a href={`mailto:${salesperson?.email||t.contactEmail}`}><Icon name="mail"/>{salesperson?.email||t.contactEmail}</a>{salesperson?.phone&&<a href={`tel:${salesperson.phone}`}><Icon name="phone"/>{salesperson.phone}</a>}{salesperson?.whatsapp&&<a href={`https://wa.me/${salesperson.whatsapp.replace(/\D/g,'')}`}><Icon name="support"/>WhatsApp: {salesperson.whatsapp}</a>}</div></aside>
+ <form class="inquiry-form" data-inquiry-form data-error={t.form.error} data-success={t.form.success} data-sending={t.form.sending} data-captcha-required={t.form.captchaRequired} data-captcha-invalid={t.form.captchaInvalid} data-captcha-unavailable={t.form.captchaUnavailable}>
+  <div class="form-heading"><h2 id="inquiry-heading">{t.form.heading}</h2><p>{t.form.intro}</p></div>
+  <input type="hidden" name="locale" value={locale}/>
+  <div class="honeypot" aria-hidden="true"><label>{t.form.website}<input name="website" tabindex="-1" autocomplete="off"/></label></div>
+  <label>{t.form.name}<input name="name" autocomplete="name" minlength="2" maxlength="120" required/></label>
+  <label>{t.form.email}<input name="email" type="email" autocomplete="email" maxlength="190" required/></label>
+  <div class="form-row"><label>{t.form.phone}<input name="phone" type="tel" autocomplete="tel" maxlength="40"/></label><label>{t.form.whatsapp}<input name="whatsapp" type="tel" maxlength="40"/></label></div>
+  <label>{t.form.inquiryType}<select name="inquiry_type"><option value="wholesale">{t.form.wholesale}</option><option value="cooperation">{t.form.cooperation}</option><option value="other">{t.form.other}</option></select></label>
+  <label>{t.form.message}<textarea name="message" rows="5" maxlength="5000" placeholder={t.form.messageHint} required></textarea></label>
+  <div class="inquiry-attachments"><label class="attachment-picker"><Icon name="upload"/>{locale==='es'?'Añadir imágenes':'Add reference images'}<input data-attachment-input type="file" accept=".jpg,.jpeg,.png,.gif,.webp" multiple/></label><p>{locale==='es'?'Hasta 3 imágenes · JPG, PNG, GIF o WebP · Máx. 2MB por imagen':'Up to 3 images · JPG, PNG, GIF or WebP · Max. 2MB each'}</p><div class="attachment-previews" data-attachment-previews></div><p data-attachment-error role="alert"></p></div>
+  <div class="form-captcha" data-captcha hidden>
+   <label for="form-captcha-code">{t.form.captchaLabel}</label>
+   <p>{t.form.captchaHint}</p>
+   <div class="form-captcha-image"><img data-captcha-image alt={t.form.captchaLabel} width="240" height="80"/><button type="button" data-captcha-refresh>{t.form.captchaRefresh}</button></div>
+   <input id="form-captcha-code" name="captcha_code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" aria-label={t.form.captchaLabel} disabled/>
+   <audio controls data-captcha-audio aria-label={t.form.captchaAudio}></audio>
+   <span class="form-captcha-audio-note">{t.form.captchaAudio}</span>
+  </div>
+  <div data-recaptcha hidden><div data-recaptcha-widget></div></div>
+  <button class="button" type="submit">{t.form.submit}</button><p class="form-status" role="status" aria-live="polite"></p>
+ </form>
+</section>
+<script>
+ const form = document.querySelector<HTMLFormElement>('[data-inquiry-form]');
+ const attachmentInput=form?.querySelector<HTMLInputElement>('[data-attachment-input]');
+ const attachmentPreviews=form?.querySelector<HTMLElement>('[data-attachment-previews]');
+ const attachmentError=form?.querySelector<HTMLElement>('[data-attachment-error]');
+ const es=document.documentElement.lang==='es';
+ let attachments:File[]=[];
+ let previewURLs:string[]=[];
+ const renderAttachments=()=>{
+  previewURLs.forEach(url=>URL.revokeObjectURL(url));previewURLs=[];
+  attachmentPreviews?.replaceChildren();
+  attachments.forEach((file,index)=>{
+   const item=document.createElement('div');const image=document.createElement('img');const remove=document.createElement('button');
+   const url=URL.createObjectURL(file);previewURLs.push(url);image.src=url;image.alt=file.name;
+   remove.type='button';remove.textContent=es?'Eliminar':'Remove';remove.setAttribute('aria-label',`${remove.textContent}: ${file.name}`);
+   remove.addEventListener('click',()=>{attachments.splice(index,1);renderAttachments();});item.append(image,remove);attachmentPreviews?.append(item);
+  });
+ };
+ attachmentInput?.addEventListener('change',()=>{
+  const chosen=[...(attachmentInput.files||[])];
+  let error='';
+  if(attachments.length+chosen.length>3)error=es?'Máximo 3 imágenes.':'Please select no more than 3 images.';
+  else if(chosen.some(file=>!['image/jpeg','image/png','image/gif','image/webp'].includes(file.type)||!/[.](jpe?g|png|gif|webp)$/i.test(file.name)))error=es?'Solo imágenes JPG, PNG, GIF o WebP.':'Only JPG, PNG, GIF or WebP images are allowed.';
+  else if(chosen.some(file=>file.size>2*1024*1024||!file.size))error=es?'Cada imagen debe tener un tamaño máximo de 2MB.':'Each image must be no larger than 2MB.';
+  if(attachmentError)attachmentError.textContent=error;
+  if(!error){attachments.push(...chosen);renderAttachments();}
+  attachmentInput.value='';
+ });
+ window.addEventListener('pagehide',()=>previewURLs.forEach(url=>URL.revokeObjectURL(url)));
+ const apiBase = import.meta.env.DEV ? (import.meta.env.PUBLIC_API_BASE || `${location.protocol}//${location.hostname}:8070`).replace(/\/$/, '') : '';
+ const captchaBox = form?.querySelector<HTMLElement>('[data-captcha]');
+ const captchaImage = form?.querySelector<HTMLImageElement>('[data-captcha-image]');
+ const captchaInput = form?.querySelector<HTMLInputElement>('[name="captcha_code"]');
+ const captchaAudio = form?.querySelector<HTMLAudioElement>('[data-captcha-audio]');
+ const recaptchaBox = form?.querySelector<HTMLElement>('[data-recaptcha]');
+ const recaptchaWidget = form?.querySelector<HTMLElement>('[data-recaptcha-widget]');
+ let captchaID = '';
+ let widgetID: number | undefined;
+ let loadedKey = '';
+ let googleLoading: Promise<void> | undefined;
+ type CaptchaConfig = { mode: 'off' | 'image' | 'recaptcha_v2' | 'recaptcha_v3'; site_key: string };
+ type Recaptcha = { render: (element: HTMLElement, options: { sitekey: string }) => number; getResponse: (id: number) => string; reset: (id: number) => void; ready: (callback: () => void) => void; execute: (key: string, options: { action: string }) => Promise<string> };
+ const captchaWindow = window as Window & { grecaptcha?: Recaptcha };
+
+ async function readAPIResponse(response: Response, fallback: string) {
+   if (!response.headers.get('content-type')?.includes('application/json')) throw new Error(fallback);
+   try { return await response.json(); }
+   catch { throw new Error(fallback); }
+ }
+
+ async function captchaConfig(): Promise<CaptchaConfig> {
+   const response = await fetch(`${apiBase}/api/public/form-captcha/config`, { cache: 'no-store' });
+   const result = await readAPIResponse(response, form?.dataset.captchaUnavailable || '');
+   if (!response.ok || result.code !== 0) throw new Error(form?.dataset.captchaUnavailable || '');
+   return result.data as CaptchaConfig;
+ }
+
+ async function loadGoogle(mode: CaptchaConfig['mode'], key: string) {
+   if (!key) throw new Error(form?.dataset.captchaUnavailable || '');
+   if (loadedKey && loadedKey !== `${mode}:${key}`) { location.reload(); throw new Error(form?.dataset.captchaUnavailable || ''); }
+   if (!googleLoading) {
+     loadedKey = `${mode}:${key}`;
+     googleLoading = new Promise<void>((resolve, reject) => {
+       const script = document.createElement('script');
+       script.src = `https://www.google.com/recaptcha/api.js?render=${mode === 'recaptcha_v3' ? encodeURIComponent(key) : 'explicit'}`;
+       script.async = true;
+       script.onload = () => resolve();
+       script.onerror = () => reject(new Error(form?.dataset.captchaUnavailable || ''));
+       document.head.append(script);
+     });
+   }
+   try { await googleLoading; }
+   catch (error) { googleLoading = undefined; loadedKey = ''; throw error; }
+   await new Promise<void>((resolve, reject) => {
+     if (!captchaWindow.grecaptcha) { reject(new Error(form?.dataset.captchaUnavailable || '')); return; }
+     captchaWindow.grecaptcha.ready(resolve);
+   });
+   if (mode === 'recaptcha_v2' && recaptchaWidget && widgetID === undefined) widgetID = captchaWindow.grecaptcha!.render(recaptchaWidget, { sitekey: key });
+ }
+
+ async function refreshCaptcha() {
+   if (!form || !captchaImage || !captchaInput || !captchaAudio) return;
+   captchaID = '';
+   captchaInput.value = '';
+   const response = await fetch(`${apiBase}/api/public/form-captcha/challenge`, { method: 'POST', cache: 'no-store' });
+   const result = await readAPIResponse(response, form.dataset.captchaUnavailable || '');
+   if (!response.ok || result.code !== 0 || !result.data?.id || !result.data?.image) throw new Error(form.dataset.captchaUnavailable || '');
+   captchaID = result.data.id;
+   captchaImage.src = result.data.image;
+   captchaAudio.src = `${apiBase}/api/public/form-captcha/audio/${encodeURIComponent(captchaID)}`;
+ }
+
+ async function syncCaptcha() {
+   if (!form || !captchaBox || !captchaInput) return 'off' as const;
+   const config = await captchaConfig();
+   captchaBox.hidden = config.mode !== 'image';
+   captchaInput.disabled = config.mode !== 'image';
+   captchaInput.required = config.mode === 'image';
+   if (recaptchaBox) recaptchaBox.hidden = config.mode !== 'recaptcha_v2';
+   if (config.mode === 'image' && !captchaID) await refreshCaptcha();
+   if (config.mode === 'recaptcha_v2' || config.mode === 'recaptcha_v3') await loadGoogle(config.mode, config.site_key);
+   return config;
+ }
+
+ form?.querySelector<HTMLButtonElement>('[data-captcha-refresh]')?.addEventListener('click', async () => {
+   const status = form.querySelector<HTMLElement>('.form-status');
+   try { await refreshCaptcha(); if (status) status.textContent = ''; }
+   catch (error) { if (status) status.textContent = error instanceof Error ? error.message : form.dataset.captchaUnavailable || ''; }
+ });
+ void syncCaptcha().catch(error => {
+   const status = form?.querySelector<HTMLElement>('.form-status');
+   if (status) status.textContent = error instanceof Error ? error.message : form?.dataset.captchaUnavailable || '';
+ });
+ form?.addEventListener('submit', async event => {
+   event.preventDefault();
+   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+   const status = form.querySelector<HTMLElement>('.form-status')!;
+   const original = button.textContent;
+   button.disabled = true;
+   button.textContent = form.dataset.sending || original;
+   status.textContent = '';
+   try {
+     const config = await syncCaptcha();
+     const mode = config.mode;
+     if (!form.reportValidity()) return;
+     if (mode === 'image' && (!captchaID || !captchaInput?.value)) throw new Error(form.dataset.captchaRequired || '');
+     const payload = Object.fromEntries(new FormData(form));
+     if (mode === 'image') payload.captcha_id = captchaID;
+     if (mode === 'recaptcha_v2') {
+       const token = widgetID === undefined ? '' : captchaWindow.grecaptcha?.getResponse(widgetID);
+       if (!token) throw new Error(form.dataset.captchaRequired || '');
+       payload.recaptcha_token = token;
+     }
+     if (mode === 'recaptcha_v3') payload.recaptcha_token = await captchaWindow.grecaptcha!.execute(config.site_key, { action: 'inquiry' });
+     const body=new FormData();body.set('payload',JSON.stringify(payload));attachments.forEach(file=>body.append('images',file));
+     const response = await fetch(`${apiBase}/api/public/inquiries`, { method:'POST', body });
+     const result = await readAPIResponse(response, form.dataset.error || '');
+     if (!response.ok || result.code !== 0) throw new Error(result.data?.reason === 'captcha_invalid' ? form.dataset.captchaInvalid : response.status === 503 && mode === 'image' ? form.dataset.captchaUnavailable : result.message || form.dataset.error);
+     form.reset();attachments=[];renderAttachments();
+     status.textContent = form.dataset.success || '';
+     if (mode === 'image') void refreshCaptcha().catch(() => {});
+     if (mode === 'recaptcha_v2' && widgetID !== undefined) captchaWindow.grecaptcha?.reset(widgetID);
+   } catch (error) {
+     status.textContent = error instanceof Error ? error.message : form.dataset.error || '';
+     if (captchaBox && !captchaBox.hidden) {
+       try { await refreshCaptcha(); }
+       catch { status.textContent = form.dataset.captchaUnavailable || ''; }
+     }
+     if (recaptchaBox && !recaptchaBox.hidden && widgetID !== undefined) captchaWindow.grecaptcha?.reset(widgetID);
+   } finally {
+     button.disabled = false;
+     button.textContent = original;
+   }
+ });
+ const product = new URLSearchParams(location.search).get('product');
+ if (form && product) {
+   const message = form.elements.namedItem('message');
+   if (message instanceof HTMLTextAreaElement) message.value = `SKU: ${product}\n`;
+ }
+</script>

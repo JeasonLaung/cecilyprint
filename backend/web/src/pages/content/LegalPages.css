@@ -1,0 +1,34 @@
+.legal-language-tabs > .ant-tabs-nav {
+  min-width: 176px;
+}
+
+.legal-language-tabs > .ant-tabs-content-holder,
+.legal-language-tabs > .ant-tabs-content-holder > .ant-tabs-content,
+.legal-language-tabs .ant-tabs-tabpane {
+  min-width: 0;
+}
+
+.legal-editor-pane {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .legal-language-tabs {
+    display: block;
+  }
+
+  .legal-language-tabs > .ant-tabs-nav {
+    min-width: 0;
+  }
+
+  .legal-language-tabs > .ant-tabs-nav .ant-tabs-nav-list {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .legal-language-tabs > .ant-tabs-content-holder {
+    border-left: 0;
+  }
+}

@@ -1,0 +1,28 @@
+.content-language-tabs > .ant-tabs-nav {
+  min-width: 176px;
+}
+
+.content-language-tabs > .ant-tabs-content-holder,
+.content-language-tabs > .ant-tabs-content-holder > .ant-tabs-content,
+.content-language-tabs .ant-tabs-tabpane {
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .content-language-tabs {
+    display: block;
+  }
+
+  .content-language-tabs > .ant-tabs-nav {
+    min-width: 0;
+  }
+
+  .content-language-tabs > .ant-tabs-nav .ant-tabs-nav-list {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .content-language-tabs > .ant-tabs-content-holder {
+    border-left: 0;
+  }
+}

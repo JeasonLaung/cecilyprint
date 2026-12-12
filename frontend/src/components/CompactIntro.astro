@@ -1,0 +1,12 @@
+---
+interface Props { title:string; description:string; image:string; imageAlt:string }
+const {title,description,image,imageAlt}=Astro.props;
+---
+<header class="compact-intro">
+ <div class="compact-intro-copy">
+  <h1>{title}</h1>
+  <p class="lead">{description}</p>
+  <slot/>
+ </div>
+ <div class="compact-intro-visual"><img src={image} alt={imageAlt}/></div>
+</header>

@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import HomeIdentity from './HomeIdentity.astro';
+import { copy, route, type Locale } from '../lib/content';
+import { imageURL, name, primaryImage, translated, type Product, type Category, type SiteConfig } from '../lib/catalogue';
+import { pagePath } from '../lib/pagePaths';
+import HomeManufacturing from './HomeManufacturing.astro';
+import MediaGallery from './MediaGallery.astro';
+import ProductCard from './ProductCard.astro';
+interface Props { locale:Locale; products:Product[]; categories:Category[]; config:SiteConfig; image:string; imageAlt:string }
+const {locale,products,categories,config:siteConfig}=Astro.props;
+const t=copy[locale];
+const data=t.pages.home;
+const activeCategories=categories.filter(category=>products.some(product=>product.category_id===category.id));
+---
+   <section class="hero hero-home" aria-labelledby="home-heading">
+    <div class="hero-visual hero-collage" aria-hidden="true"><img src="/images/studio-look.jpg" alt="" fetchpriority="high"/><img src="/images/pleated-dresses.jpg" alt="" fetchpriority="high"/><img src="/images/pleated-skirt.jpg" alt="" fetchpriority="high"/></div>
+    <div class="wrap hero-copy"><span class="eyebrow">{t.homeContent.heroLabel}</span><h1 id="home-heading">{data.heading}</h1><p class="lead">{data.intro}</p><div class="hero-actions"><a class="button" href={route(locale,'contact')}>{t.labels.requestQuote} <Icon name="arrow-right"/></a><a class="button button-secondary" href={route(locale,'product')}>{t.homeContent.browseProducts} <Icon name="arrow-up-right"/></a></div></div>
+   </section>
+   <section class="home-benefits" aria-label={t.homeContent.heroLabel}><div class="wrap benefit-grid">{t.homeDesign.benefits.map((benefit,index)=><div><Icon name={['design','collection','production','support'][index]} size={30}/><strong>{benefit}</strong></div>)}</div></section>
+   <HomeIdentity locale={locale} config={siteConfig}/>
+
+<div class="wrap">
+   <section class="home-categories" aria-labelledby="collections-heading">
+    <div class="home-categories-heading"><p class="home-categories-kicker">{t.homeContent.collectionsKicker}</p><h2 id="collections-heading">{t.homeContent.collectionsHeading}</h2><p>{t.homeContent.collectionsIntro}</p></div>
+    <div class="home-category-grid">{activeCategories.map(category=>{
+     const representative=products.find(product=>product.category_id===category.id&&(primaryImage(product)||product.images?.length));
+     const image=category.image_url||(representative&&(primaryImage(representative)||representative.images[0])?.url);
+     const href=pagePath('category',category.id,locale,category.slug);
+     return <article class="home-category-card">
+      <a class="home-category-image" href={href} aria-label={name(category,locale)}>{image?<img src={imageURL(image)} alt={translated(category.translations,locale,'image_alt')||name(category,locale)} loading="lazy"/>:<span class="image-placeholder">{name(category,locale)}</span>}</a>
+      <div class="home-category-body"><h3><a href={href}>{name(category,locale)}</a></h3><a class="button" href={href} aria-label={`${t.homeContent.viewCategory}: ${name(category,locale)}`}>{t.homeContent.viewCategory}</a></div>
+     </article>
+    })}</div>
+   </section>
+   <section class="collection-inquiry"><div><h2>{t.homeDesign.inquiryHeading}</h2><p>{t.homeDesign.inquiryText}</p></div><a class="button" href={route(locale,'contact')}>{t.labels.requestQuote} <Icon name="arrow-right"/></a></section>
+   <HomeManufacturing locale={locale}/>
+   {products.length>0&&<section class="home-products" id="latest-products"><div class="section-heading"><div><span class="eyebrow">04 / {t.navigation.product}</span><h2>{t.homeContent.productHeading}</h2></div><a class="text-link" href={route(locale,'product')}>{t.homeContent.viewCatalogue} <Icon name="arrow-up-right"/></a></div><div class="home-catalogue-grid">{products.slice(0,8).map(product=><ProductCard product={product} locale={locale} heading="h3"/>)}</div></section>}
+   <MediaGallery locale={locale} config={siteConfig}/>
+   <section class="home-cta"><div><span class="eyebrow">{t.homeContent.enquiryLabel}</span><h2>{t.homeContent.enquiryHeading}</h2><p>{t.homeContent.enquiryText}</p></div><a class="button" href={route(locale,'contact')}>{t.labels.requestQuote} <Icon name="arrow-up-right"/></a></section>
+  </div>

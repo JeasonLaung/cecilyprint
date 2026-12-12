@@ -1,0 +1,23 @@
+---
+import Layout from '../../components/Layout.astro';
+import ProductDetails from '../../components/ProductDetails.astro';
+import { getProducts, getAttributes, getSiteConfig, imageURL, name, primaryImage, price, translated, type Product } from '../../lib/catalogue';
+import { absolute, copy, route, type Locale } from '../../lib/content';
+import { getPagePaths, pagePath } from '../../lib/pagePaths';
+const {product,locale}=Astro.props as {product:Product;locale:Locale};
+await getPagePaths();
+const t=copy[locale], title=translated(product.translations,locale,'meta_title')||name(product,locale);
+const description=translated(product.translations,locale,'meta_description')||translated(product.translations,locale,'summary');
+const path=(lang:Locale)=>pagePath('product',product.id,lang,product.slug);
+const siteConfig=await getSiteConfig(true);
+const attributes=await getAttributes();
+const related=(await getProducts()).filter(item=>item.id!==product.id&&item.category_id===product.category_id).slice(0,4);
+const image=primaryImage(product)||product.images?.[0];
+const moq=product.moq??siteConfig.default_moq;
+const offers=product.unit_price==null?undefined:{'@type':'Offer',priceCurrency:siteConfig.currency,price:product.unit_price,eligibleQuantity:{'@type':'QuantitativeValue',minValue:moq,unitText:product.unit}};
+const schema={'@context':'https://schema.org','@type':'Product',name:name(product,locale),description,url:absolute(path(locale)),sku:product.sku,image:image?absolute(imageURL(image.url)):undefined,offers};
+const breadcrumbs=[{label:t.navigation.home,url:route(locale,'home')},{label:product.category?name(product.category,locale):t.navigation.product,url:product.category?pagePath('category',product.category.id,locale,product.category.slug):route(locale,'product')},{label:name(product,locale),url:path(locale)}];
+---
+<Layout locale={locale} page="product" title={title} description={description} canonicalPath={path(locale)} alternatePath={path} schema={schema} breadcrumbs={breadcrumbs}>
+ <ProductDetails locale={locale} product={product} attributes={attributes} config={siteConfig} related={related} breadcrumbs={breadcrumbs}/>
+</Layout>

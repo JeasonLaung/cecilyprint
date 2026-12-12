@@ -1,0 +1,39 @@
+---
+import Layout from '../../components/Layout.astro';
+import { absolute, copy, route, type Locale, type Page } from '../../lib/content';
+import { getProducts, getCategories, getSiteConfig } from '../../lib/catalogue';
+import { getEntries } from '../../lib/editorial';
+import ContactForm from '../../components/ContactForm.astro';
+import { getPagePaths } from '../../lib/pagePaths';
+import CompactIntro from '../../components/CompactIntro.astro';
+import { getAboutPage } from '../../lib/sitePage';
+import FAQ from '../../components/FAQ.astro';
+import HomeContent from '../../components/HomeContent.astro';
+import AboutContent from '../../components/AboutContent.astro';
+import ProductCatalogue from '../../components/ProductCatalogue.astro';
+import EditorialList from '../../components/EditorialList.astro';
+interface Props { locale:Locale; page:Page }
+const {locale,page}=Astro.props;
+await getPagePaths();
+const t=copy[locale];const data=t.pages[page];
+const products=page==='product'||page==='home'?await getProducts():[];
+const categories=page==='product'||page==='home'?await getCategories():[];
+const siteConfig=await getSiteConfig(page==='home'||(page==='product'&&products.length>0));
+const entries=page==='blog'||page==='knowledge'?await getEntries(page,locale):[];
+const aboutPage=page==='about'?await getAboutPage(locale):null;
+const organization={'@context':'https://schema.org','@type':page==='home'?'Organization':page==='about'?'AboutPage':'WebPage',name:page==='home'?'Starpleats':data.title,url:absolute(route(locale,page)),description:data.description,...(page==='home'?{logo:{'@type':'ImageObject',url:absolute('/brand/starpleats-stacked.png'),width:931,height:600}}:{})};
+const sourceImageBase='https://starweekmall-1302398453.cos.ap-singapore.myqcloud.com/catalog/Banner/';
+const heroImages:Record<Page,{src:string;alt:string}>={home:{src:'/images/pleated-skirt.jpg',alt:t.visuals.skirtAlt},about:{src:`${sourceImageBase}pleats.png`,alt:t.aboutContent.heroImageAlt},product:{src:'/images/pleated-dresses.jpg',alt:t.visuals.dressesAlt},blog:{src:'/images/pleated-texture.jpg',alt:t.visuals.textureAlt},knowledge:{src:'/images/pleated-texture.jpg',alt:t.visuals.textureAlt},contact:{src:'/images/studio-look.jpg',alt:t.visuals.studioAlt}};
+const breadcrumbs=page==='home'?[]:[{label:t.navigation.home,url:route(locale,'home')},{label:t.navigation[page],url:route(locale,page)}];
+---
+<Layout locale={locale} page={page} title={data.title} description={data.description} schema={organization} breadcrumbs={breadcrumbs}>
+ <div class:list={['page-content', page==='home'?'home-page':page==='product'?'catalogue-page':'wrap']}>
+  {page==='home'&&<HomeContent locale={locale} products={products} categories={categories} config={siteConfig} image={heroImages.home.src} imageAlt={heroImages.home.alt}/>}
+  {page==='about'&&<AboutContent locale={locale} aboutPage={aboutPage} config={siteConfig} image={heroImages.about.src} imageAlt={heroImages.about.alt}/>}
+  {page!=='home'&&page!=='about'&&page!=='product'&&page!=='contact'&&<CompactIntro title={data.heading} description={data.intro} image={heroImages[page].src} imageAlt={heroImages[page].alt}/>}
+  {page==='product'&&<ProductCatalogue locale={locale} products={products} categories={categories.filter(category=>products.some(product=>product.category_id===category.id))} title={t.navigation.product} description={data.intro} breadcrumbs={breadcrumbs}/>}
+  {(page==='blog'||page==='knowledge')&&<EditorialList locale={locale} page={page} entries={entries}/>}
+  {page==='knowledge'&&<div class="knowledge-faq"><FAQ items={t.faqContent.items} title={t.faqContent.title} intro={t.faqContent.intro} id="knowledge-faq"/></div>}
+  {page==='contact'&&<ContactForm locale={locale}/>}
+ </div>
+</Layout>

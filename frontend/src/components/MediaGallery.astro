@@ -1,0 +1,94 @@
+---
+import Icon from './Icon.astro';
+import ImageLightbox from './ImageLightbox.astro';
+import { copy, type Locale } from '../lib/content';
+import { imageURL, type SiteConfig } from '../lib/catalogue';
+import { youtubeEmbedURL } from '../lib/youtube';
+interface Props { locale:Locale; config:SiteConfig; imagesOnly?:boolean }
+const {locale,config,imagesOnly=false}=Astro.props;
+const t=copy[locale].gallery;
+const images=config.gallery_images_enabled?config.gallery_images.filter(item=>item.url):[];
+const videos=!imagesOnly&&config.gallery_videos_enabled?config.gallery_videos.filter(item=>item.url):[];
+const groups=[...(images.length?[{key:'images',label:t.images}]:[]),...(videos.length?[{key:'videos',label:t.videos}]:[])];
+const prefix=imagesOnly?'about-gallery':'home-gallery';
+// The settings API normalizes pasted iframe HTML to its src URL.
+const isFile=(url:string)=>/\.(mp4|webm|ogg|ogv|mov|m4v)(?:[?#]|$)/i.test(url)||url.startsWith('local://')||url.startsWith('/static/files/');
+---
+{groups.length>0&&<section class="media-gallery" data-media-gallery data-preview-gallery aria-label={t.label}>
+ <div class="gallery-toolbar">
+  <div class="gallery-tabs" data-gallery-tabs aria-label={t.label}>
+   {groups.map(group=><button type="button" id={`${prefix}-${group.key}-tab`} aria-controls={`${prefix}-${group.key}`} data-gallery-tab={group.key}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">{group.key==='images'?<><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></>:<><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></>}</svg>{group.label}
+   </button>)}
+  </div>
+ </div>
+ {groups.map(group=><div class="gallery-panel" id={`${prefix}-${group.key}`} data-gallery-panel={group.key} aria-labelledby={`${prefix}-${group.key}-tab`}>
+  <div class="gallery-track" tabindex="0" aria-label={group.label}>
+   {group.key==='images'?images.map((item,index)=><figure class="gallery-card gallery-image-card"><a href={imageURL(item.url)} data-image-lightbox-open={`${prefix}-lightbox`} data-image-lightbox-index={index} aria-haspopup="dialog" aria-label={`${t.openImage}: ${item.alt||`${t.image} ${index+1}`}`}><img src={imageURL(item.url)} alt={item.alt||`${t.image} ${index+1}`} loading="lazy" decoding="async"/></a><figcaption><span class="gallery-number">{String(index+1).padStart(2,'0')}</span><span>{item.alt||`${t.image} ${index+1}`}</span><Icon name="arrow-up-right"/></figcaption></figure>):videos.map((item,index)=><figure class="gallery-card gallery-video-card"><div class="gallery-video-media">{isFile(item.url)?<video src={imageURL(item.url)} poster={item.poster?imageURL(item.poster):undefined} controls playsinline preload="none" aria-label={item.title||`${t.video} ${index+1}`}/>:<iframe data-gallery-src={youtubeEmbedURL(item.url)||imageURL(item.url)} title={item.title||`${t.video} ${index+1}`} loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"/>}</div><figcaption>{item.title||`${t.video} ${index+1}`}</figcaption></figure>)}
+  </div>
+ </div>)}
+</section>}
+{images.length>0&&<ImageLightbox id={`${prefix}-lightbox`} images={images.map(item=>({src:imageURL(item.url),alt:item.alt}))} label={t.images} closeLabel={locale==='es'?'Cerrar':'Close'}/>}
+<script>
+ import { createGalleryPlayback } from '../lib/galleryPlayback';
+ import { privacyChangeEvent } from '../lib/privacy';
+ const playback=createGalleryPlayback();
+ document.querySelectorAll<HTMLElement>('[data-media-gallery]').forEach(gallery=>{
+  const tabs=Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-tab]'));
+  const panels=Array.from(gallery.querySelectorAll<HTMLElement>('[data-gallery-panel]'));
+  gallery.querySelector('[data-gallery-tabs]')?.setAttribute('role','tablist');
+  tabs.forEach(tab=>tab.setAttribute('role','tab'));
+  panels.forEach(panel=>panel.setAttribute('role','tabpanel'));
+  function select(tab:HTMLButtonElement){
+   tabs.forEach(item=>{const active=item===tab;item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1;});
+   panels.forEach(panel=>{
+    const active=panel.dataset.galleryPanel===tab.dataset.galleryTab;
+    panel.hidden=!active;
+    panel.querySelectorAll('video').forEach(video=>{if(!active)video.pause();});
+    panel.querySelectorAll<HTMLIFrameElement>('iframe[data-gallery-src]').forEach(frame=>{
+     if(active)playback.activateFrame(frame);
+     else playback.deactivateFrame(frame);
+    });
+   });
+  }
+  tabs.forEach((tab,index)=>{
+   tab.addEventListener('click',()=>select(tab));
+   tab.addEventListener('keydown',event=>{
+    let next=index;
+    if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+    else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;
+    else if(event.key==='Home')next=0;
+    else if(event.key==='End')next=tabs.length-1;
+    else return;
+    event.preventDefault();tabs[next].focus();select(tabs[next]);
+   });
+  });
+  if(tabs[0])select(tabs[0]);
+  window.addEventListener(privacyChangeEvent,()=>{
+   const active=tabs.find(tab=>tab.getAttribute('aria-selected')==='true');
+   if(active)select(active);
+  });
+ });
+</script>
+<style>
+ .media-gallery { margin:72px 0; padding:48px 0 32px; border-radius:8px; background:var(--ink); color:var(--white); overflow:hidden; }
+ .gallery-toolbar { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:18px; padding:0 24px; margin-bottom:30px; }
+ .gallery-tabs { display:flex; padding:5px; border:1px solid #ffffff26; border-radius:999px; background:#ffffff08; }
+ .gallery-tabs button { display:flex; align-items:center; justify-content:center; gap:9px; padding:10px 24px; border:0; border-radius:999px; background:transparent; color:inherit; opacity:.65; font-size:.9rem; }
+ .gallery-tabs button[aria-selected=true] { background:#ffffff26; opacity:1; }
+ button:hover { background:#ffffff20; }
+ button:focus-visible,.gallery-track:focus-visible,a:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }
+ .gallery-track { display:flex; gap:24px; overflow-x:auto; padding:4px 32px 18px; scroll-snap-type:x mandatory; scrollbar-color:#ffffff50 transparent; }
+ .gallery-card { position:relative; flex:0 0 clamp(240px,26vw,320px); margin:0; border-radius:6px; overflow:hidden; scroll-snap-align:center; background:#ffffff12; }
+ .gallery-video-card { flex-basis:clamp(192px,20.8vw,256px); }
+ .gallery-image-card { aspect-ratio:3/4; }
+ .gallery-image-card a { display:block; width:100%; height:100%; }
+ .gallery-image-card img { width:100%; height:100%; object-fit:cover; }
+ figcaption { display:flex; align-items:baseline; gap:12px; padding:22px; font-size:.95rem; font-weight:600; overflow-wrap:anywhere; }
+ .gallery-image-card figcaption { position:absolute; bottom:0; left:0; right:0; padding-top:72px; background:linear-gradient(transparent,#000c); pointer-events:none; }
+ .gallery-number { color:var(--gold); font-size:.75rem; flex:none; }
+ .gallery-video-media { aspect-ratio:9/16; background:#000; }
+ .gallery-video-card figcaption { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+ video,iframe { display:block; width:100%; height:100%; border:0; object-fit:contain; }
+ @media(max-width:600px) { .media-gallery { margin:40px 0; padding-top:32px; border-radius:8px; } .gallery-track { gap:16px; padding-inline:20px; } .gallery-tabs button { padding:10px 14px; } .gallery-toolbar { padding-inline:16px; } }
+</style>
